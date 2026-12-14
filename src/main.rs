@@ -2,6 +2,7 @@ mod agents;
 mod chain;
 mod evolution;
 mod sboxes;
+mod sat_factor;
 mod telemetry;
 mod verifier;
 mod vm;

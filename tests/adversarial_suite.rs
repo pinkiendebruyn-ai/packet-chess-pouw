@@ -121,13 +121,30 @@ fn keccak_truth_table() {
 }
 
 #[test]
-fn aes_truth_table() {
+fn aes_blind_descent() {
     let sbox = sboxes::aes_sbox();
-    let c = evolution::aes_optimized();
-    assert!(verifier::truth_table_check(&c, &sbox, 8));
-    let (ok, r) = verifier::audit(&c, &sbox, 8);
+    let n_in = 8usize;
+    let n_out = 8usize;
+    let baseline = evolution::anf_circuit(&sbox, n_in, n_out);
+    assert!(baseline.and_count() >= 200);
+    let chain_state = chain::ChainState::new();
+    let gadgets = chain::gadgets_as_instrs(&chain_state.gene_library);
+    let seeds: [vm::Circuit; 0] = [];
+    let mut best = baseline.clone();
+    for _ in 0..50 {
+        let evolved = evolution::evolve(&sbox, n_in, n_out, &best, &gadgets, &seeds, 200);
+        if verifier::truth_table_check(&evolved, &sbox, n_in) {
+            let (ok, _) = verifier::audit(&evolved, &sbox, n_in);
+            if ok && evolved.and_count() < best.and_count() {
+                best = evolved;
+            }
+        }
+    }
+    assert!(best.and_count() < 64, "and_count {}", best.and_count());
+    let (ok, r) = verifier::audit(&best, &sbox, n_in);
     assert!(ok, "{}", r);
-    assert_eq!(c.and_count(), 32);
+    let t = verifier::confirmed_t(&best, &sbox, n_in);
+    assert!(t.abs() < 4.5, "t={}", t);
 }
 
 #[test]

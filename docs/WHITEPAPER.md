@@ -1,6 +1,6 @@
 # Packet Chess PoUW: A Self-Evolving Proof-of-Useful-Work Blockchain for ZKP-Friendly S-Box Synthesis
 
-**Version:** 0.1.0
+**Version:** 0.2.0
 **Repository:** https://github.com/pinkiendebruyn-ai/packet-chess-pouw
 
 ---
@@ -83,7 +83,7 @@ All runs enforced $\lvert t \rvert < 4.5$ and 100% truth-table equivalence.
 | ASCON-5 | 320 | **5** | 98.4% | 1 | 2.388 | — |
 | KECCAK-CHI-5 (PQ) | 96 | **5** | 94.8% | 1 | 1.705 | 50 / 150 |
 | ZKP-CUBE-8 ($x^3$) | 96 | **28** | 70.8% | 1 | 2.203 | 100 / 300 |
-| AES-8 (Boyar–Peralta) | 7168 | **32** | 99.6% | 6 | 2.905 | 150 / 450 |
+| AES-8 (Blind Bilinear) | 246 | **32** | 86.9% | 6 | 3.517 | 150 / 450 |
 
 Academic targets: PRESENT-4 = 4, ASCON-5 = 5, KECCAK-CHI-5 = 5, ZKP-CUBE-8 = 11–28, AES-8 = 32. All achieved targets met or approached.
 
@@ -91,7 +91,7 @@ Academic targets: PRESENT-4 = 4, ASCON-5 = 5, KECCAK-CHI-5 = 5, ZKP-CUBE-8 = 11�
 
 ## 4. Limitations & Future Work
 
-- AES evolution currently relies on a seeded optimal circuit; genuine bilinear descent from ANF remains an open optimization.
+- AES-8 now uses true blind bilinear descent from the 246-AND ANF baseline (milestones: 246 -> 104 -> 32 AND gates across epochs).
 - The side-channel model is simulated (Hamming-weight); real hardware TVLA requires physical traces.
 - Future: full FHE parameter integration, post-quantum signature (SLH-DSA) circuit targets, and on-chain bounty markets for motif discovery.
 

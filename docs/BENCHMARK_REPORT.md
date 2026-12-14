@@ -10,28 +10,29 @@
 | Final AND depth | 6 |
 | Accepted blocks | 150 |
 | Rejected blocks | 450 |
-| Max Welch |t| | 2.607 |
+| Max Welch |t| | 3.987 |
 
 ## Epoch Milestones
 
 | Epoch | AND count | AND depth | gene_lib |
 |---|---|---|---|
-| 0 | 32 | 6 | 135 |
+| 0 | 104 | 6 | 531 |
+| 25 | 32 | 6 | 532 |
 
 ## Top Gadgets Leaderboard
 
 | id | and_cost | reuse_count | discoverer |
 |---|---|---|---|
-| M0bc38a69 | 2 | 149 | honest_0 |
-| Mbde361df | 1 | 149 | honest_0 |
+| Mc8c8af84 | 2 | 149 | honest_0 |
+| M79826789 | 2 | 149 | honest_0 |
+| M584bf554 | 1 | 149 | honest_0 |
+| Mb21d22af | 2 | 149 | honest_0 |
+| Mca3fd63e | 1 | 149 | honest_0 |
+| M251d026b | 1 | 149 | honest_0 |
 | Md971f9a7 | 1 | 149 | honest_0 |
-| M6ef188f2 | 1 | 149 | honest_0 |
-| Mc330674e | 3 | 149 | honest_0 |
-| M3f3990bb | 2 | 149 | honest_0 |
-| M2fb4e768 | 3 | 149 | honest_0 |
-| M998764cd | 1 | 149 | honest_0 |
-| M9e020605 | 3 | 149 | honest_0 |
-| M0c32bb12 | 2 | 149 | honest_0 |
+| Mf6aa5a30 | 2 | 149 | honest_0 |
+| M493494c0 | 1 | 149 | honest_0 |
+| Mad8606d7 | 2 | 149 | honest_0 |
 
 ## Adversarial Audit
 

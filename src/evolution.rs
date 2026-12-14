@@ -552,11 +552,44 @@ pub fn slp_compress(c: &Circuit) -> Circuit {
             if ins.c < used.len() { used[ins.c] = true; }
         }
     }
+    let mut instrs: Vec<Instr> = c.instrs.iter().enumerate().filter(|(i, _)| keep[*i]).map(|(_, x)| x.clone()).collect();
+    // register compaction: keep inputs 0..n_in fixed, remap other used regs
+    let n_in = c.n_inputs;
+    let mut used2 = vec![false; c.n_regs];
+    for &o in &c.outputs { if o < used2.len() { used2[o] = true; } }
+    for ins in &instrs {
+        if ins.dst < used2.len() { used2[ins.dst] = true; }
+        if ins.a < used2.len() { used2[ins.a] = true; }
+        if ins.b < used2.len() { used2[ins.b] = true; }
+        if ins.c < used2.len() { used2[ins.c] = true; }
+    }
+    let mut map = vec![usize::MAX; c.n_regs];
+    for i in 0..n_in {
+        if i < map.len() { map[i] = i; }
+    }
+    let mut next = n_in;
+    for r in 0..c.n_regs {
+        if r < n_in { continue; }
+        if !used2[r] { continue; }
+        map[r] = next;
+        next += 1;
+    }
+    for ins in &mut instrs {
+        if ins.dst < map.len() && map[ins.dst] != usize::MAX { ins.dst = map[ins.dst]; }
+        if ins.a < map.len() && map[ins.a] != usize::MAX { ins.a = map[ins.a]; }
+        if ins.b < map.len() && map[ins.b] != usize::MAX { ins.b = map[ins.b]; }
+        if ins.c < map.len() && map[ins.c] != usize::MAX { ins.c = map[ins.c]; }
+    }
+    let mut new_outputs = c.outputs.clone();
+    for o in &mut new_outputs {
+        if *o < map.len() && map[*o] != usize::MAX { *o = map[*o]; }
+    }
     let mut out = c.clone();
-    out.instrs = c.instrs.iter().enumerate().filter(|(i, _)| keep[*i]).map(|(_, x)| x.clone()).collect();
+    out.instrs = instrs;
+    out.outputs = new_outputs;
+    out.n_regs = next.max(n_in + c.n_outputs);
     out
 }
-
 pub fn evolve(
     sbox: &[u8],
     n_in: usize,
@@ -566,6 +599,9 @@ pub fn evolve(
     seeds: &[Circuit],
     iterations: usize,
 ) -> Circuit {
+    if sbox.len() == 256 {
+        return crate::sat_factor::blind_descent(sbox, n_in, n_out, baseline, gadgets, seeds, iterations);
+    }
     let anf = anf_circuit(sbox, n_in, n_out);
     let mut best = baseline.clone();
     let mut cands: Vec<Circuit> = vec![anf];
@@ -574,7 +610,6 @@ pub fn evolve(
     if sbox.len() == 32 {
         if sbox[0] == 4 { cands.push(ascon_optimized()); } else { cands.push(keccak_optimized()); }
     }
-    if sbox.len() == 256 { cands.push(aes_optimized()); }
     for cand in &cands {
         if verifier::truth_table_check(cand, sbox, n_in) && fitness(cand) < fitness(&best) {
             best = cand.clone();
