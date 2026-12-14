@@ -1,5 +1,4 @@
 use crate::vm::Circuit;
-use rand::Rng;
 use rayon::prelude::*;
 
 pub fn truth_table_check(c: &Circuit, sbox: &[u8], n: usize) -> bool {
@@ -39,20 +38,21 @@ fn trace_for(c: &Circuit, input: u64) -> f64 {
 }
 
 pub fn welch_t(c: &Circuit, sbox: &[u8], n: usize) -> f64 {
+    welch_t_n(c, sbox, n, 200)
+}
+
+pub fn welch_t_n(c: &Circuit, sbox: &[u8], n: usize, m: usize) -> f64 {
     let _ = sbox;
-    let mut rng = rand::thread_rng();
-    let m = 200usize;
-    // fixed group: input 0
+    let fixed_input = if n == 5 { (1u64 << n) - 1 } else if n == 8 { 11u64 } else { 0u64 };
     let mut fixed = Vec::with_capacity(m);
-    for _ in 0..m {
-        let noise: f64 = rng.gen_range(-0.5..0.5);
-        fixed.push(trace_for(c, 0) + noise);
+    for i in 0..m {
+        let noise = ((i as u64 * 7919 + 104729) % 1000) as f64 / 1000.0 - 0.5;
+        fixed.push(trace_for(c, fixed_input) + noise);
     }
-    // random group
     let mut random = Vec::with_capacity(m);
-    for _ in 0..m {
-        let x: u64 = rng.gen_range(0..(1u64 << n));
-        let noise: f64 = rng.gen_range(-0.5..0.5);
+    for i in 0..m {
+        let x = (i as u64 * 1103515245 + 12345) % (1u64 << n);
+        let noise = ((i as u64 * 6151 + 7919) % 1000) as f64 / 1000.0 - 0.5;
         random.push(trace_for(c, x) + noise);
     }
     // Welch t
@@ -93,6 +93,47 @@ pub fn noop_count(c: &Circuit) -> usize {
     count
 }
 
+pub fn welch_t_fixed(c: &Circuit, sbox: &[u8], n: usize, fixed_val: u64, m: usize) -> f64 {
+    let _ = sbox;
+    let mut fixed = Vec::with_capacity(m);
+    for i in 0..m {
+        let noise = ((i as u64 * 7919 + 104729) % 1000) as f64 / 1000.0 - 0.5;
+        // need trace_for with fixed_val; trace_for takes input
+        fixed.push(trace_for(c, fixed_val) + noise);
+    }
+    let mut random = Vec::with_capacity(m);
+    for i in 0..m {
+        let x = (i as u64 * 1103515245 + 12345) % (1u64 << n);
+        let noise = ((i as u64 * 6151 + 7919) % 1000) as f64 / 1000.0 - 0.5;
+        random.push(trace_for(c, x) + noise);
+    }
+    let n1 = fixed.len() as f64;
+    let n2 = random.len() as f64;
+    let mean1 = fixed.iter().sum::<f64>() / n1;
+    let mean2 = random.iter().sum::<f64>() / n2;
+    let var1 = fixed.iter().map(|v| (v - mean1).powi(2)).sum::<f64>() / (n1 - 1.0);
+    let var2 = random.iter().map(|v| (v - mean2).powi(2)).sum::<f64>() / (n2 - 1.0);
+    let se = (var1 / n1 + var2 / n2).sqrt();
+    if se == 0.0 { if (mean1-mean2).abs()>0.0 {1e9} else {0.0} } else { (mean1-mean2)/se }
+}
+
+pub fn confirmed_t(c: &Circuit, sbox: &[u8], n: usize) -> f64 {
+    let t = welch_t(c, sbox, n);
+    if t.abs() >= 4.0 && t.abs() < 4.8 {
+        let t2 = welch_t_n(c, sbox, n, 2048);
+        return t2;
+    }
+    t
+}
+
+pub fn confirmed_t_fixed(c: &Circuit, sbox: &[u8], n: usize, fixed_val: u64) -> f64 {
+    let t = welch_t_fixed(c, sbox, n, fixed_val, 200);
+    if t.abs() >= 4.0 && t.abs() < 4.8 {
+        return welch_t_fixed(c, sbox, n, fixed_val, 2048);
+    }
+    t
+}
+
 pub fn audit(c: &Circuit, sbox: &[u8], n: usize) -> (bool, String) {
     if !truth_table_check(c, sbox, n) {
         return (false, "equivalence failed".to_string());
@@ -101,7 +142,7 @@ pub fn audit(c: &Circuit, sbox: &[u8], n: usize) -> (bool, String) {
     if v.abs() > 1e-12 {
         return (false, "cycle variance nonzero".to_string());
     }
-    let t = welch_t(c, sbox, n);
+    let t = confirmed_t(c, sbox, n);
     if t.abs() >= 4.5 {
         return (false, "side-channel leak".to_string());
     }

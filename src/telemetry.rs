@@ -15,6 +15,7 @@ pub struct GeneEntry {
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct TelemetryLog {
+    pub sbox: String,
     pub epochs: usize,
     pub history: Vec<EpochMetric>,
     pub gene_library: Vec<GeneEntry>,
@@ -26,7 +27,7 @@ pub fn print_progress(epoch: usize, epochs: usize, best_and: usize, lib_size: us
     println!("[epoch {}/{}] best_and={} gene_lib={}", epoch + 1, epochs, best_and, lib_size);
 }
 
-pub fn export(path: &str, epochs: usize, metrics: Vec<EpochMetric>, chain: &ChainState, best: Option<Circuit>) -> Result<(), String> {
+pub fn export(path: &str, epochs: usize, sbox_name: &str, metrics: Vec<EpochMetric>, chain: &ChainState, best: Option<Circuit>) -> Result<(), String> {
     let gene_library: Vec<GeneEntry> = chain
         .gene_library
         .values()
@@ -38,6 +39,7 @@ pub fn export(path: &str, epochs: usize, metrics: Vec<EpochMetric>, chain: &Chai
         })
         .collect();
     let log = TelemetryLog {
+        sbox: sbox_name.to_string(),
         epochs,
         history: metrics.clone(),
         gene_library,
@@ -50,7 +52,13 @@ pub fn export(path: &str, epochs: usize, metrics: Vec<EpochMetric>, chain: &Chai
     // Write BENCHMARK_REPORT.md
     let _ = fs::create_dir_all("docs");
     let report_path = if Path::new("docs").exists() { "docs/BENCHMARK_REPORT.md" } else { "BENCHMARK_REPORT.md" };
-    let genesis_and = crate::evolution::dnf_circuit(&crate::sboxes::PRESENT_SBOX, 4, 4).and_count();
+    let (gn, gi, go_vec) = match sbox_name {
+        "ascon" => (5usize, 5usize, crate::sboxes::ascon_sbox().to_vec()),
+        "aes" => (8usize, 8usize, crate::sboxes::aes_sbox().to_vec()),
+        _ => (4usize, 4usize, crate::sboxes::PRESENT_SBOX.to_vec()),
+    };
+    let _ = gn;
+    let genesis_and = crate::evolution::dnf_circuit(&go_vec, gi, gi).and_count();
     // milestone: epochs where best_and_count or depth improved
     let mut milestones = Vec::new();
     let mut best_ac = usize::MAX;
@@ -68,7 +76,7 @@ pub fn export(path: &str, epochs: usize, metrics: Vec<EpochMetric>, chain: &Chai
     let mut gadgets: Vec<_> = chain.gene_library.values().cloned().collect();
     gadgets.sort_by(|a,b| b.reuse_count.cmp(&a.reuse_count));
     let mut report = String::new();
-    report.push_str("# Benchmark Report: Packet Chess PoUW\n\n");
+    report.push_str(&format!("# Benchmark Report: Packet Chess PoUW ({})\n\n", sbox_name.to_uppercase()));
     report.push_str("## Executive Summary\n\n");
     report.push_str("| Metric | Value |\n|---|---|\n");
     report.push_str(&format!("| Genesis AND count | {} |\n", genesis_and));

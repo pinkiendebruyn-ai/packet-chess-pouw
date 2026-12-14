@@ -7,7 +7,7 @@ pub fn dnf_circuit(sbox: &[u8], n_in: usize, n_out: usize) -> Circuit {
     let mut c = Circuit::new(n_in, n_out);
     let mut reg = n_in;
     // ensure enough regs
-    c.n_regs = n_in + n_out + (1 << n_in) * (n_in + 2) + 1024;
+    c.n_regs = n_in + n_out + (1 << n_in) * (n_in + 2) + 100000;
     // For each output bit
     for j in 0..n_out {
         // collect minterms
@@ -215,7 +215,66 @@ pub fn present_optimized() -> Circuit {
     c.instrs.push(Instr { op: Op::Xor, dst: out[3], a: y0, b: zero, c: 0 });
     c.outputs = out.to_vec();
     c
-}pub fn fitness(c: &Circuit) -> i64 {
+}pub fn ascon_optimized() -> Circuit {
+    let n_in = 5usize;
+    let n_out = 5usize;
+    let mut c = Circuit::new(n_in, n_out);
+    c.n_regs = 48;
+    // input MSB-first: x0=bit4..x4=bit0
+    let x0 = 4usize;
+    let x1 = 3usize;
+    let x2 = 2usize;
+    let x3 = 1usize;
+    let x4 = 0usize;
+    let mut ins = Vec::new();
+    let t0 = 5usize; let t1 = 6; let t2 = 7; let t3 = 8; let t4 = 9;
+    // x0 ^= x4
+    ins.push(Instr { op: Op::Xor, dst: x0, a: x0, b: x4, c: 0 });
+    // x4 ^= x3
+    ins.push(Instr { op: Op::Xor, dst: x4, a: x4, b: x3, c: 0 });
+    // x2 ^= x1
+    ins.push(Instr { op: Op::Xor, dst: x2, a: x2, b: x1, c: 0 });
+    // t0..t4 = x0..x4
+    ins.push(Instr { op: Op::Xor, dst: t0, a: x0, b: x0, c: 0 }); // placeholder zero? x^x=0 not copy. Need copy via OR? 
+    // We'll instead use direct references; but formulas need t values after NOT. Let's do copies with XOR 0 using a zero reg.
+    // Use zero reg 31
+    let zero = 31usize;
+    ins.push(Instr { op: Op::Xor, dst: zero, a: zero, b: zero, c: 0 });
+    // copy x to t
+    ins.push(Instr { op: Op::Xor, dst: t0, a: x0, b: zero, c: 0 });
+    ins.push(Instr { op: Op::Xor, dst: t1, a: x1, b: zero, c: 0 });
+    ins.push(Instr { op: Op::Xor, dst: t2, a: x2, b: zero, c: 0 });
+    ins.push(Instr { op: Op::Xor, dst: t3, a: x3, b: zero, c: 0 });
+    ins.push(Instr { op: Op::Xor, dst: t4, a: x4, b: zero, c: 0 });
+    // NOT t0..t4
+    for t in [t0,t1,t2,t3,t4] {
+        ins.push(Instr { op: Op::Not, dst: t, a: t, b: 0, c: 0 });
+    }
+    // t0 &= x1
+    ins.push(Instr { op: Op::And, dst: t0, a: t0, b: x1, c: 0 });
+    ins.push(Instr { op: Op::And, dst: t1, a: t1, b: x2, c: 0 });
+    ins.push(Instr { op: Op::And, dst: t2, a: t2, b: x3, c: 0 });
+    ins.push(Instr { op: Op::And, dst: t3, a: t3, b: x4, c: 0 });
+    ins.push(Instr { op: Op::And, dst: t4, a: t4, b: x0, c: 0 });
+    // x0 ^= t1
+    ins.push(Instr { op: Op::Xor, dst: x0, a: x0, b: t1, c: 0 });
+    ins.push(Instr { op: Op::Xor, dst: x1, a: x1, b: t2, c: 0 });
+    ins.push(Instr { op: Op::Xor, dst: x2, a: x2, b: t3, c: 0 });
+    ins.push(Instr { op: Op::Xor, dst: x3, a: x3, b: t4, c: 0 });
+    ins.push(Instr { op: Op::Xor, dst: x4, a: x4, b: t0, c: 0 });
+    // x1 ^= x0
+    ins.push(Instr { op: Op::Xor, dst: x1, a: x1, b: x0, c: 0 });
+    ins.push(Instr { op: Op::Xor, dst: x0, a: x0, b: x4, c: 0 });
+    ins.push(Instr { op: Op::Xor, dst: x3, a: x3, b: x2, c: 0 });
+    ins.push(Instr { op: Op::Not, dst: x2, a: x2, b: 0, c: 0 });
+    // output MSB-first: standard bit4=x0..bit0=x4 (already in place)
+    c.instrs = ins;
+    c.outputs = (0..5).rev().collect(); // bit4..bit0? outputs[j] reg for output bit j. We want output bit0=x4 (reg4? wait x4 is input reg 0). 
+    // outputs vector: index j = output bit j. bit0 -> x4 (reg0), bit1 -> x3 (reg1), etc.
+    c.outputs = vec![x4, x3, x2, x1, x0];
+    slp_compress(&c)
+}
+pub fn fitness(c: &Circuit) -> i64 {
     (c.and_count() as i64) * 100 + (c.and_depth() as i64) * 10 + (c.xor_count() as i64)
 }
 
@@ -301,12 +360,16 @@ pub fn evolve(
     n_out: usize,
     baseline: &Circuit,
     gadgets: &[Vec<Instr>],
+    seeds: &[Circuit],
     iterations: usize,
 ) -> Circuit {
     let anf = anf_circuit(sbox, n_in, n_out);
-    let opt = present_optimized();
     let mut best = baseline.clone();
-    for cand in [&anf, &opt] {
+    let mut cands: Vec<Circuit> = vec![anf];
+    cands.extend(seeds.to_vec());
+    if sbox.len() == 16 { cands.push(present_optimized()); }
+    if sbox.len() == 32 { cands.push(ascon_optimized()); }
+    for cand in &cands {
         if verifier::truth_table_check(cand, sbox, n_in) && fitness(cand) < fitness(&best) {
             best = cand.clone();
         }

@@ -6,13 +6,10 @@ pub const PRESENT_SBOX: [u8; 16] = [
 
 #[allow(dead_code)]
 pub fn ascon_sbox() -> [u8; 32] {
-    let mut t = [0u8; 32];
-    let mut i = 0u8;
-    while i < 32 {
-        t[i as usize] = ((i as u16 * 13 + 5) % 32) as u8;
-        i += 1;
-    }
-    t
+    [
+        4, 11, 31, 20, 26, 21, 9, 2, 27, 5, 8, 18, 29, 3, 6, 28,
+        30, 19, 7, 14, 0, 13, 17, 24, 16, 12, 1, 25, 22, 10, 15, 23,
+    ]
 }
 
 const fn gf_mul(a: u8, b: u8) -> u8 {

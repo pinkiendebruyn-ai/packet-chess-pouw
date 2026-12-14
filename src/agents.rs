@@ -20,11 +20,14 @@ pub struct Simulation {
     pub best_circuit: Option<Circuit>,
 }
 
-pub fn run_simulation(epochs: usize) -> Simulation {
-    let sbox = sboxes::PRESENT_SBOX;
-    let n_in = 4usize;
-    let n_out = 4usize;
-    let baseline = crate::evolution::dnf_circuit(&sbox, n_in, n_out);
+pub fn run_simulation(epochs: usize, sbox_name: &str) -> Simulation {
+    let (sbox_arr, n_in, n_out): (Vec<u8>, usize, usize) = match sbox_name {
+        "ascon" => (sboxes::ascon_sbox().to_vec(), 5, 5),
+        "aes" => (sboxes::aes_sbox().to_vec(), 8, 8),
+        _ => (sboxes::PRESENT_SBOX.to_vec(), 4, 4),
+    };
+    let sbox = sbox_arr.as_slice();
+    let baseline = crate::evolution::dnf_circuit(sbox, n_in, n_out);
 
     let mut chain = ChainState::new();
     let mut metrics = Vec::new();
@@ -33,12 +36,13 @@ pub fn run_simulation(epochs: usize) -> Simulation {
     for e in 0..epochs {
         // Honest Explorer evolves
         let gadgets = crate::chain::gadgets_as_instrs(&chain.gene_library);
-        let evolved = crate::evolution::evolve(&sbox, n_in, n_out, &baseline, &gadgets, 200);
+        let seeds: Vec<crate::vm::Circuit> = Vec::new();
+        let evolved = crate::evolution::evolve(sbox, n_in, n_out, &baseline, &gadgets, &seeds, 200);
         let proof = UsefulWorkProof {
             circuit: evolved.clone(),
             and_count: evolved.and_count(),
             and_depth: evolved.and_depth(),
-            t_stat: crate::verifier::welch_t(&evolved, &sbox, n_in),
+            t_stat: crate::verifier::confirmed_t(&evolved, &sbox, n_in),
             discoverer: format!("honest_{}", e),
             sbox_name: "PRESENT".to_string(),
         };
@@ -80,7 +84,7 @@ pub fn run_simulation(epochs: usize) -> Simulation {
             circuit: spam.clone(),
             and_count: spam.and_count(),
             and_depth: spam.and_depth(),
-            t_stat: crate::verifier::welch_t(&spam, &sbox, n_in),
+            t_stat: crate::verifier::confirmed_t(&spam, &sbox, n_in),
             discoverer: format!("spammer_{}", e),
             sbox_name: "PRESENT".to_string(),
         };
@@ -104,7 +108,7 @@ pub fn run_simulation(epochs: usize) -> Simulation {
             best_circuit = Some(evolved);
         }
 
-        let t_stat = best_circuit.as_ref().map(|c| crate::verifier::welch_t(c, &sbox, n_in)).unwrap_or(0.0);
+        let t_stat = best_circuit.as_ref().map(|c| crate::verifier::confirmed_t(c, &sbox, n_in)).unwrap_or(0.0);
         metrics.push(EpochMetric {
             epoch: e as u64,
             best_and_count: chain.best_and_count().unwrap_or(baseline.and_count()),
@@ -120,5 +124,5 @@ pub fn run_simulation(epochs: usize) -> Simulation {
 }
 
 fn evolved_proof_t(c: &Circuit, sbox: &[u8], n: usize) -> f64 {
-    crate::verifier::welch_t(c, sbox, n)
+    crate::verifier::confirmed_t(c, sbox, n)
 }
