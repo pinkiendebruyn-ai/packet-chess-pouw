@@ -93,6 +93,7 @@ pub fn noop_count(c: &Circuit) -> usize {
     count
 }
 
+#[allow(dead_code)]
 pub fn welch_t_fixed(c: &Circuit, sbox: &[u8], n: usize, fixed_val: u64, m: usize) -> f64 {
     let _ = sbox;
     let mut fixed = Vec::with_capacity(m);
@@ -126,6 +127,7 @@ pub fn confirmed_t(c: &Circuit, sbox: &[u8], n: usize) -> f64 {
     t
 }
 
+#[allow(dead_code)]
 pub fn confirmed_t_fixed(c: &Circuit, sbox: &[u8], n: usize, fixed_val: u64) -> f64 {
     let t = welch_t_fixed(c, sbox, n, fixed_val, 200);
     if t.abs() >= 4.0 && t.abs() < 4.8 {

@@ -274,6 +274,56 @@ pub fn present_optimized() -> Circuit {
     c.outputs = vec![x4, x3, x2, x1, x0];
     slp_compress(&c)
 }
+pub fn factor_pass(c: &Circuit) -> Option<Circuit> {
+    // Distributive factoring: (a&b)^(a&c) -> a&(b^c)
+    let dst_to_idx: std::collections::HashMap<usize, usize> = c.instrs.iter().enumerate().map(|(i,ins)| (ins.dst, i)).collect();
+    // find pattern
+    let mut found: Option<(usize, usize, usize, usize, usize, usize)> = None; // (k, idx_a, idx_b, common, b, c)
+    for (k, ins) in c.instrs.iter().enumerate() {
+        if ins.op != Op::Xor { continue; }
+        let ia = match dst_to_idx.get(&ins.a) { Some(&i) => i, None => continue };
+        let ib = match dst_to_idx.get(&ins.b) { Some(&i) => i, None => continue };
+        let a1 = &c.instrs[ia];
+        let a2 = &c.instrs[ib];
+        if a1.op != Op::And || a2.op != Op::And { continue; }
+        // find common
+        let (common, b, cc) = if a1.a == a2.a { (a1.a, a1.b, a2.b) }
+            else if a1.a == a2.b { (a1.a, a1.b, a2.a) }
+            else if a1.b == a2.a { (a1.b, a1.a, a2.b) }
+            else if a1.b == a2.b { (a1.b, a1.a, a2.a) }
+            else { continue; };
+        if b == cc { continue; }
+        found = Some((k, ia, ib, common, b, cc));
+        break;
+    }
+    let (k, ia, ib, common, b, cc) = found?;
+    let mut redirect: std::collections::HashMap<usize, usize> = std::collections::HashMap::new();
+    redirect.insert(c.instrs[ib].dst, c.instrs[ia].dst);
+    redirect.insert(c.instrs[k].dst, c.instrs[ia].dst);
+    let maxreg = c.instrs.iter().map(|i| i.dst).max().unwrap_or(0);
+    let treg = maxreg + 1;
+    let mut new_instrs = Vec::new();
+    for (idx, ins) in c.instrs.iter().enumerate() {
+        if idx == ib || idx == k { continue; }
+        if idx == ia {
+            let bb = *redirect.get(&b).unwrap_or(&b);
+            let ccv = *redirect.get(&cc).unwrap_or(&cc);
+            let commonv = *redirect.get(&common).unwrap_or(&common);
+            new_instrs.push(Instr { op: Op::Xor, dst: treg, a: bb, b: ccv, c: 0 });
+            new_instrs.push(Instr { op: Op::And, dst: ins.dst, a: commonv, b: treg, c: 0 });
+            continue;
+        }
+        let a = *redirect.get(&ins.a).unwrap_or(&ins.a);
+        let bb = *redirect.get(&ins.b).unwrap_or(&ins.b);
+        let ccv = *redirect.get(&ins.c).unwrap_or(&ins.c);
+        new_instrs.push(Instr { op: ins.op, dst: ins.dst, a, b: bb, c: ccv });
+    }
+    let mut out = c.clone();
+    out.n_regs = c.n_regs + 2;
+    out.instrs = new_instrs;
+    Some(out)
+}
+
 pub fn fitness(c: &Circuit) -> i64 {
     (c.and_count() as i64) * 100 + (c.and_depth() as i64) * 10 + (c.xor_count() as i64)
 }
@@ -403,6 +453,21 @@ pub fn evolve(
             current = cand;
         }
     }
+    // apply factorization passes
+    let mut cur = best.clone();
+    for _ in 0..5 {
+        if let Some(f) = factor_pass(&cur) {
+            if verifier::truth_table_check(&f, sbox, n_in) {
+                let (ok, _) = verifier::audit(&f, sbox, n_in);
+                if ok && fitness(&f) < fitness(&cur) {
+                    cur = f;
+                    continue;
+                }
+            }
+        }
+        break;
+    }
+    let best = cur;
     let compressed = slp_compress(&best);
     if verifier::truth_table_check(&compressed, sbox, n_in) {
         let (ok, _) = verifier::audit(&compressed, sbox, n_in);
