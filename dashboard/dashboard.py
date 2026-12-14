@@ -61,12 +61,14 @@ def mock_data():
     }
 
 
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--demo", action="store_true")
-    args, _ = parser.parse_known_args()
-    demo = args.demo or "--demo" in sys.argv
+def find_log_path():
+    for cand in ["telemetry_log.json", os.path.join("..", "telemetry_log.json")]:
+        if os.path.exists(cand):
+            return cand
+    return None
 
+
+def main():
     st.set_page_config(page_title="Packet Chess PoUW", layout="wide")
     st.title("Public Ledger Health Checker")
 
@@ -74,7 +76,28 @@ def main():
     if auto and hasattr(st, "rerun"):
         st.rerun()
 
-    data = load_data(demo=demo)
+    uploaded = st.sidebar.file_uploader("Upload custom telemetry_log.json", type=["json"])
+
+    data = None
+    demo_active = False
+    if uploaded is not None:
+        try:
+            data = json.load(uploaded)
+        except Exception:
+            st.sidebar.error("Invalid JSON file")
+            data = None
+    if data is None:
+        path = find_log_path()
+        if path is not None:
+            with open(path) as f:
+                data = json.load(f)
+        else:
+            data = mock_data()
+            demo_active = True
+
+    if demo_active:
+        st.info("Simulated demo data is active (no telemetry_log.json found).")
+
     hist = pd.DataFrame(data["history"])
     lib = pd.DataFrame(data["gene_library"])
 
