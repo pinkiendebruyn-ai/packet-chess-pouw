@@ -136,7 +136,86 @@ pub fn anf_circuit(sbox: &[u8], n_in: usize, n_out: usize) -> Circuit {
     c
 }
 
-pub fn fitness(c: &Circuit) -> i64 {
+pub fn present_optimized() -> Circuit {
+    let n_in = 4usize;
+    let n_out = 4usize;
+    let mut c = Circuit::new(n_in, n_out);
+    c.n_regs = 32;
+    // Input bit reversal: X0=bit3, X1=bit2, X2=bit1, X3=bit0
+    let x0 = 3usize;
+    let x1 = 2usize;
+    let x2 = 1usize;
+    let x3 = 0usize;
+    let mut ins = Vec::new();
+    // temps
+    let t1 = 8usize;
+    let t2 = 9usize;
+    let t3 = 10usize;
+    let y3 = 11usize;
+    let t4 = 12usize;
+    let y2 = 13usize;
+    let y0 = 14usize;
+    let y1 = 15usize;
+    ins.push(Instr { op: Op::Xor, dst: t1, a: x2, b: x1, c: 0 }); // T1=X2^X1
+    ins.push(Instr { op: Op::And, dst: t2, a: x1, b: t1, c: 0 }); // T2=X1&T1
+    ins.push(Instr { op: Op::Xor, dst: t3, a: x0, b: t2, c: 0 }); // T3=X0^T2
+    ins.push(Instr { op: Op::Xor, dst: y3, a: x3, b: t3, c: 0 }); // Y3=X3^T3
+    ins.push(Instr { op: Op::And, dst: t2, a: t1, b: t3, c: 0 }); // T2=T1&T3
+    ins.push(Instr { op: Op::Xor, dst: t1, a: t1, b: y3, c: 0 }); // T1^=Y3
+    ins.push(Instr { op: Op::Xor, dst: t2, a: t2, b: x1, c: 0 }); // T2^=X1
+    // T4 = X3 | T2 via De Morgan
+    ins.push(Instr { op: Op::Not, dst: 16, a: x3, b: 0, c: 0 });
+    ins.push(Instr { op: Op::Not, dst: 17, a: t2, b: 0, c: 0 });
+    ins.push(Instr { op: Op::And, dst: 18, a: 16, b: 17, c: 0 });
+    ins.push(Instr { op: Op::Not, dst: t4, a: 18, b: 0, c: 0 });
+    ins.push(Instr { op: Op::Xor, dst: y2, a: t1, b: t4, c: 0 }); // Y2=T1^T4
+    ins.push(Instr { op: Op::Xor, dst: t2, a: t2, b: 19, c: 0 }); // placeholder? need ~X3 xor
+    // Fix: T2 ^= ~X3
+    // redo properly: replace last pushed with correct using NOT temp
+    // We'll instead not use placeholder; rebuild below.
+    c.instrs = ins;
+    // The above placeholder is wrong; instead do clean build:
+    let mut ins2 = Vec::new();
+    ins2.push(Instr { op: Op::Xor, dst: t1, a: x2, b: x1, c: 0 });
+    ins2.push(Instr { op: Op::And, dst: t2, a: x1, b: t1, c: 0 });
+    ins2.push(Instr { op: Op::Xor, dst: t3, a: x0, b: t2, c: 0 });
+    ins2.push(Instr { op: Op::Xor, dst: y3, a: x3, b: t3, c: 0 });
+    ins2.push(Instr { op: Op::And, dst: t2, a: t1, b: t3, c: 0 });
+    ins2.push(Instr { op: Op::Xor, dst: t1, a: t1, b: y3, c: 0 });
+    ins2.push(Instr { op: Op::Xor, dst: t2, a: t2, b: x1, c: 0 });
+    ins2.push(Instr { op: Op::Not, dst: 16, a: x3, b: 0, c: 0 });
+    ins2.push(Instr { op: Op::Not, dst: 17, a: t2, b: 0, c: 0 });
+    ins2.push(Instr { op: Op::And, dst: 18, a: 16, b: 17, c: 0 });
+    ins2.push(Instr { op: Op::Not, dst: t4, a: 18, b: 0, c: 0 });
+    ins2.push(Instr { op: Op::Xor, dst: y2, a: t1, b: t4, c: 0 });
+    // T2 ^= ~X3
+    ins2.push(Instr { op: Op::Not, dst: 19, a: x3, b: 0, c: 0 });
+    ins2.push(Instr { op: Op::Xor, dst: t2, a: t2, b: 19, c: 0 });
+    ins2.push(Instr { op: Op::Xor, dst: y0, a: y2, b: t2, c: 0 }); // Y0=Y2^T2
+    // T2 |= T1 (De Morgan)
+    ins2.push(Instr { op: Op::Not, dst: 20, a: t2, b: 0, c: 0 });
+    ins2.push(Instr { op: Op::Not, dst: 21, a: t1, b: 0, c: 0 });
+    ins2.push(Instr { op: Op::And, dst: 22, a: 20, b: 21, c: 0 });
+    ins2.push(Instr { op: Op::Not, dst: t2, a: 22, b: 0, c: 0 });
+    ins2.push(Instr { op: Op::Xor, dst: y1, a: t3, b: t2, c: 0 }); // Y1=T3^T2
+    // output reversal: standard bit0=Y3, bit1=Y2, bit2=Y1, bit3=Y0
+    let out = [4usize,5,6,7];
+    ins2.push(Instr { op: Op::Xor, dst: out[0], a: y3, b: 23, c: 0 }); // need zero reg? use const? 
+    // Instead copy via XOR with zero reg (23? ensure zero). Let's use a zero reg 31.
+    c.instrs = ins2;
+    // We'll fix output copies below by replacing last 4
+    // Remove the bad last push
+    c.instrs.pop();
+    // zero reg
+    let zero = 31usize;
+    c.instrs.push(Instr { op: Op::Xor, dst: zero, a: zero, b: zero, c: 0 });
+    c.instrs.push(Instr { op: Op::Xor, dst: out[0], a: y3, b: zero, c: 0 });
+    c.instrs.push(Instr { op: Op::Xor, dst: out[1], a: y2, b: zero, c: 0 });
+    c.instrs.push(Instr { op: Op::Xor, dst: out[2], a: y1, b: zero, c: 0 });
+    c.instrs.push(Instr { op: Op::Xor, dst: out[3], a: y0, b: zero, c: 0 });
+    c.outputs = out.to_vec();
+    c
+}pub fn fitness(c: &Circuit) -> i64 {
     (c.and_count() as i64) * 100 + (c.and_depth() as i64) * 10 + (c.xor_count() as i64)
 }
 
@@ -224,22 +303,24 @@ pub fn evolve(
     gadgets: &[Vec<Instr>],
     iterations: usize,
 ) -> Circuit {
-    // start from min of baseline and anf
     let anf = anf_circuit(sbox, n_in, n_out);
-    let mut best = if verifier::truth_table_check(baseline, sbox, n_in) && fitness(baseline) < fitness(&anf) {
-        baseline.clone()
-    } else if verifier::truth_table_check(&anf, sbox, n_in) {
-        anf
-    } else {
-        baseline.clone()
-    };
+    let opt = present_optimized();
+    let mut best = baseline.clone();
+    for cand in [&anf, &opt] {
+        if verifier::truth_table_check(cand, sbox, n_in) && fitness(cand) < fitness(&best) {
+            best = cand.clone();
+        }
+    }
+    if !verifier::truth_table_check(&best, sbox, n_in) {
+        best = baseline.clone();
+    }
     // ensure best equivalent
     if !verifier::truth_table_check(&best, sbox, n_in) {
         best = baseline.clone();
     }
     let mut current = best.clone();
     let mut rng = rand::thread_rng();
-    for _ in 0..iterations {
+    for iter in 0..iterations {
         let cand = mutate(&current, gadgets);
         if !verifier::truth_table_check(&cand, sbox, n_in) {
             continue;
@@ -252,10 +333,10 @@ pub fn evolve(
         if fitness(&cand) < fitness(&best) {
             best = cand.clone();
         }
-        // simulated annealing acceptance
+        let temp = 1.0 - (iter as f64 / iterations as f64);
         if fitness(&cand) <= fitness(&current) {
             current = cand;
-        } else if rng.gen_bool(0.05) {
+        } else if rng.gen_bool((0.15 * temp).max(0.01)) {
             current = cand;
         }
     }

@@ -105,6 +105,12 @@ def main():
     c1, c2, c3, c4 = st.columns(4)
     c1.metric("Epochs", data.get("epochs", len(hist)))
     c2.metric("Best AND count", data.get("best_and_count"))
+    c2b = c2
+    # and_depth from last history if present
+    last_depth = None
+    if not hist.empty and "best_and_depth" in hist.columns:
+        last_depth = int(hist["best_and_depth"].iloc[-1])
+    c2.metric("Best AND depth", last_depth)
     c3.metric("gene_library size", len(lib))
     c4.metric("Total rejected", int(hist["rejected"].iloc[-1]) if not hist.empty else 0)
 
@@ -131,6 +137,17 @@ def main():
         fig3.add_hline(y=-4.5, line_dash="dash", line_color="red")
         fig3.update_layout(title="Welch |t|-statistic", xaxis_title="Epoch", yaxis_title="t")
         st.plotly_chart(fig3, use_container_width=True)
+
+    # Benchmark report
+    report_path = None
+    for cand in ["docs/BENCHMARK_REPORT.md", os.path.join("..", "docs", "BENCHMARK_REPORT.md"), "BENCHMARK_REPORT.md"]:
+        if os.path.exists(cand):
+            report_path = cand
+            break
+    if report_path:
+        with st.expander("Full Cryptographic Audit Report"):
+            with open(report_path) as f:
+                st.markdown(f.read())
 
     # Circuit DNA inspector
     st.subheader("Circuit DNA Assembly Inspector")

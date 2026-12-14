@@ -7,6 +7,7 @@ use serde::{Deserialize, Serialize};
 pub struct EpochMetric {
     pub epoch: u64,
     pub best_and_count: usize,
+    pub best_and_depth: usize,
     pub gene_library_size: usize,
     pub t_stat: f64,
     pub accepted: u64,
@@ -107,6 +108,7 @@ pub fn run_simulation(epochs: usize) -> Simulation {
         metrics.push(EpochMetric {
             epoch: e as u64,
             best_and_count: chain.best_and_count().unwrap_or(baseline.and_count()),
+            best_and_depth: best_circuit.as_ref().map(|c| c.and_depth()).unwrap_or(baseline.and_depth()),
             gene_library_size: chain.gene_library.len(),
             t_stat,
             accepted: chain.total_accepted,

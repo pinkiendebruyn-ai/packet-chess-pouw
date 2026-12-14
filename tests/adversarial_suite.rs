@@ -14,6 +14,7 @@ fn present_evolves_and_audits() {
     let gadgets = chain::gadgets_as_instrs(&chain_state.gene_library);
     let evolved = evolution::evolve(&sbox, n_in, n_out, &baseline, &gadgets, 500);
     assert!(evolved.and_count() < baseline.and_count(), "and_count {} not < {}", evolved.and_count(), baseline.and_count());
+    assert!(evolved.and_count() <= 6, "and_count {} > 6", evolved.and_count());
     let (ok, reason) = verifier::audit(&evolved, &sbox, n_in);
     assert!(ok, "audit failed: {}", reason);
     let t = verifier::welch_t(&evolved, &sbox, n_in);

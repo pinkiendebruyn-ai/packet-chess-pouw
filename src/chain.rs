@@ -48,6 +48,9 @@ pub struct ChainState {
     pub balances: HashMap<String, u64>,
     pub total_accepted: u64,
     pub total_rejected: u64,
+    pub rejected_leak: u64,
+    pub rejected_spam: u64,
+    pub rejected_griefer: u64,
 }
 
 impl ChainState {
@@ -62,6 +65,9 @@ impl ChainState {
             balances: HashMap::new(),
             total_accepted: 0,
             total_rejected: 0,
+            rejected_leak: 0,
+            rejected_spam: 0,
+            rejected_griefer: 0,
         }
     }
 
@@ -97,6 +103,9 @@ impl ChainState {
     pub fn submit_proof(&mut self, proof: UsefulWorkProof, sbox: &[u8], n: usize) -> bool {
         if !self.verify_proof(&proof, sbox, n) {
             self.total_rejected += 1;
+            if proof.discoverer.contains("leak") { self.rejected_leak += 1; }
+            else if proof.discoverer.contains("spam") { self.rejected_spam += 1; }
+            else if proof.discoverer.contains("griefer") { self.rejected_griefer += 1; }
             return false;
         }
         // register gadget if new or better
@@ -119,6 +128,24 @@ impl ChainState {
         }
         // micro-royalty to discoverer on new registration
         *self.balances.entry(proof.discoverer.clone()).or_insert(0) += 1;
+        // extract and register sub-circuit motifs
+        for motif in extract_motifs(&proof.circuit) {
+            let mc = motif.iter().filter(|i| i.op == crate::vm::Op::And).count();
+            if mc == 0 || mc > 3 { continue; }
+            let mid = format!("M{}", ChainState::hash_dna_circuit_instrs(&motif));
+            if !self.gene_library.contains_key(&mid) {
+                self.gene_library.insert(mid.clone(), GadgetRecord {
+                    id: mid.clone(),
+                    instructions: motif.clone(),
+                    discoverer_id: proof.discoverer.clone(),
+                    and_cost: mc,
+                    reuse_count: 0,
+                });
+            } else if let Some(g) = self.gene_library.get_mut(&mid) {
+                g.reuse_count += 1;
+                *self.balances.entry(g.discoverer_id.clone()).or_insert(0) += 1;
+            }
+        }
         self.mempool.push(proof);
         self.total_accepted += 1;
         true
@@ -161,4 +188,30 @@ impl ChainState {
 
 pub fn gadgets_as_instrs(gl: &HashMap<String, GadgetRecord>) -> Vec<Vec<Instr>> {
     gl.values().map(|g| g.instructions.clone()).collect()
+}
+
+
+pub fn extract_motifs(c: &crate::vm::Circuit) -> Vec<Vec<crate::vm::Instr>> {
+    let mut motifs = Vec::new();
+    let n = c.instrs.len();
+    for size in 2usize..=4 {
+        if size > n { continue; }
+        for start in 0..=n - size {
+            let window: Vec<crate::vm::Instr> = c.instrs[start..start + size].to_vec();
+            let ac = window.iter().filter(|i| i.op == crate::vm::Op::And).count();
+            if ac >= 1 && ac <= 3 {
+                motifs.push(window);
+            }
+        }
+    }
+    motifs
+}
+
+impl ChainState {
+    pub fn hash_dna_circuit_instrs(instrs: &[crate::vm::Instr]) -> String {
+        let json = serde_json::to_string(instrs).unwrap_or_default();
+        let mut h = Sha256::new();
+        h.update(json.as_bytes());
+        format!("{:x}", h.finalize())[..8].to_string()
+    }
 }

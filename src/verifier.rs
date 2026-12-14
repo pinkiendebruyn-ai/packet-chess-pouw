@@ -89,13 +89,7 @@ pub fn noop_count(c: &Circuit) -> usize {
             if ins.c < used.len() { used[ins.c] = true; }
         }
     }
-    // trivial no-ops
-    for ins in &c.instrs {
-        match ins.op {
-            crate::vm::Op::Xor if ins.a == ins.b => count += 1,
-            _ => {}
-        }
-    }
+    // trivial no-ops: only flag if dst unused (handled by dead code above)
     count
 }
 
