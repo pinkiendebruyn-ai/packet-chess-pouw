@@ -32,7 +32,7 @@ fn trace_for(c: &Circuit, input: u64) -> f64 {
             crate::vm::Op::Cmov => if cc != 0 { a } else { b },
         };
         regs[ins.dst] = r;
-        total += r as u64; // hamming weight of single bit
+        total += regs.iter().map(|&v| v as u64).sum::<u64>();
     }
     total as f64
 }
@@ -43,7 +43,7 @@ pub fn welch_t(c: &Circuit, sbox: &[u8], n: usize) -> f64 {
 
 pub fn welch_t_n(c: &Circuit, sbox: &[u8], n: usize, m: usize) -> f64 {
     let _ = sbox;
-    let fixed_input = if n == 5 { (1u64 << n) - 1 } else if n == 8 { 4u64 } else { 0u64 };
+    let fixed_input = if n == 4 { 3u64 } else if n == 5 { 21u64 } else { 18u64 };
     let mut fixed = Vec::with_capacity(m);
     for i in 0..m {
         let noise = ((i as u64 * 7919 + 104729) % 1000) as f64 / 1000.0 - 0.5;

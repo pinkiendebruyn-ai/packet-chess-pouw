@@ -81,3 +81,32 @@ pub const fn aes_sbox() -> [u8; 256] {
 
 #[allow(dead_code)]
 pub static AES_SBOX: [u8; 256] = aes_sbox();
+
+
+pub fn keccak_sbox() -> [u8; 32] {
+    let mut t = [0u8; 32];
+    for x in 0..32u8 {
+        let mut y = 0u8;
+        for i in 0..5usize {
+            let xi = (x >> i) & 1;
+            let xip1 = (x >> ((i + 1) % 5)) & 1;
+            let xip2 = (x >> ((i + 2) % 5)) & 1;
+            let yi = xi ^ (((1 - xip1) & xip2) as u8);
+            if yi == 1 { y |= 1 << i; }
+        }
+        t[x as usize] = y;
+    }
+    t
+}
+
+pub fn zkp_cube_sbox() -> [u8; 256] {
+    let mut t = [0u8; 256];
+    for x in 0..256u16 {
+        let xx = x as u8;
+        if xx == 0 { t[x as usize] = 0; continue; }
+        let x2 = gf_mul(xx, xx);
+        let x3 = gf_mul(x2, xx);
+        t[x as usize] = x3;
+    }
+    t
+}

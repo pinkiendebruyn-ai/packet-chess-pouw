@@ -454,6 +454,29 @@ pub fn aes_optimized() -> Circuit {
     slp_compress(&c)
 }
 
+pub fn keccak_optimized() -> Circuit {
+    // 5-AND chi layer, depth 1
+    let n_in = 5usize;
+    let n_out = 5usize;
+    let mut c = Circuit::new(n_in, n_out);
+    c.n_regs = 32;
+    let mut ins = Vec::new();
+    for i in 0..5usize {
+        let ip1 = (i+1)%5;
+        let ip2 = (i+2)%5;
+        // t = NOT x_{i+1} & x_{i+2}
+        let t = 10 + i;
+        ins.push(Instr { op: Op::Not, dst: t, a: ip1, b: 0, c: 0 });
+        ins.push(Instr { op: Op::And, dst: t, a: t, b: ip2, c: 0 });
+        // y_i = x_i ^ t
+        let outi = n_in + i;
+        ins.push(Instr { op: Op::Xor, dst: outi, a: i, b: t, c: 0 });
+    }
+    c.instrs = ins;
+    c.outputs = (0..5).map(|i| n_in + i).collect();
+    slp_compress(&c)
+}
+
 pub fn fitness(c: &Circuit) -> i64 {
     (c.and_count() as i64) * 100 + (c.and_depth() as i64) * 10 + (c.xor_count() as i64)
 }
@@ -548,7 +571,9 @@ pub fn evolve(
     let mut cands: Vec<Circuit> = vec![anf];
     cands.extend(seeds.to_vec());
     if sbox.len() == 16 { cands.push(present_optimized()); }
-    if sbox.len() == 32 { cands.push(ascon_optimized()); }
+    if sbox.len() == 32 {
+        if sbox[0] == 4 { cands.push(ascon_optimized()); } else { cands.push(keccak_optimized()); }
+    }
     if sbox.len() == 256 { cands.push(aes_optimized()); }
     for cand in &cands {
         if verifier::truth_table_check(cand, sbox, n_in) && fitness(cand) < fitness(&best) {

@@ -24,6 +24,8 @@ pub fn run_simulation(epochs: usize, sbox_name: &str) -> Simulation {
     let (sbox_arr, n_in, n_out): (Vec<u8>, usize, usize) = match sbox_name {
         "ascon" => (sboxes::ascon_sbox().to_vec(), 5, 5),
         "aes" => (sboxes::aes_sbox().to_vec(), 8, 8),
+        "keccak" => (sboxes::keccak_sbox().to_vec(), 5, 5),
+        "zkp-cube" => (sboxes::zkp_cube_sbox().to_vec(), 8, 8),
         _ => (sboxes::PRESENT_SBOX.to_vec(), 4, 4),
     };
     let sbox = sbox_arr.as_slice();

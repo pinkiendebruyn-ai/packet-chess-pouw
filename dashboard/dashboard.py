@@ -72,6 +72,7 @@ def main():
     st.set_page_config(page_title="Packet Chess PoUW", layout="wide")
     st.title("Public Ledger Health Checker")
 
+
     auto = st.sidebar.checkbox("Auto-refresh", value=False)
     if auto and hasattr(st, "rerun"):
         st.rerun()
@@ -97,6 +98,7 @@ def main():
 
     if demo_active:
         st.info("Simulated demo data is active (no telemetry_log.json found).")
+    st.caption(f"Target S-Box: {str(data.get('sbox', 'unknown')).upper()}")
 
     hist = pd.DataFrame(data["history"])
     lib = pd.DataFrame(data["gene_library"])

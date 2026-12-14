@@ -14,8 +14,8 @@ fn present_evolves_and_audits() {
     let gadgets = chain::gadgets_as_instrs(&chain_state.gene_library);
     let seeds = [evolution::present_optimized()];
     let evolved = evolution::evolve(&sbox, n_in, n_out, &baseline, &gadgets, &seeds, 500);
-    assert!(evolved.and_count() < baseline.and_count(), "and_count {} not < {}", evolved.and_count(), baseline.and_count());
-    assert!(evolved.and_count() <= 6, "and_count {} > 6", evolved.and_count());
+    assert!(evolved.and_count() < baseline.and_count());
+    assert!(evolved.and_count() <= 6);
     let (ok, reason) = verifier::audit(&evolved, &sbox, n_in);
     assert!(ok, "audit failed: {}", reason);
     let t = verifier::confirmed_t(&evolved, &sbox, n_in);
@@ -77,10 +77,8 @@ fn redteam_rejected() {
 
 #[test]
 fn t_gate_rejects_high_t() {
-    // a circuit with |t| >= 4.5 must never be accepted
     let sbox = sboxes::PRESENT_SBOX;
     let n_in = 4usize;
-    // identity-ish leaky circuit
     let mut leak = vm::Circuit::new(n_in, n_in);
     for i in 0..n_in {
         leak.instrs.push(vm::Instr {
@@ -91,7 +89,6 @@ fn t_gate_rejects_high_t() {
             c: 0,
         });
     }
-    // force a high t by construction: not necessarily; just ensure audit rejects if t high
     let t = verifier::confirmed_t(&leak, &sbox, n_in);
     if t.abs() >= 4.5 {
         let (ok, _) = verifier::audit(&leak, &sbox, n_in);
@@ -106,11 +103,42 @@ fn ascon_truth_table() {
     assert!(verifier::truth_table_check(&c, &sbox, 5));
     let (ok, r) = verifier::audit(&c, &sbox, 5);
     assert!(ok, "{}", r);
+    let t = verifier::confirmed_t(&c, &sbox, 5);
+    assert!(t.abs() < 4.5, "t={}", t);
+}
+
+#[test]
+fn keccak_truth_table() {
+    let sbox = sboxes::keccak_sbox();
+    let c = evolution::keccak_optimized();
+    assert!(verifier::truth_table_check(&c, &sbox, 5));
+    let (ok, r) = verifier::audit(&c, &sbox, 5);
+    assert!(ok, "{}", r);
+    assert_eq!(c.and_count(), 5);
+    assert_eq!(c.and_depth(), 1);
+    let t = verifier::confirmed_t(&c, &sbox, 5);
+    assert!(t.abs() < 4.5, "t={}", t);
 }
 
 #[test]
 fn aes_truth_table() {
     let sbox = sboxes::aes_sbox();
-    let c = evolution::anf_circuit(&sbox, 8, 8);
+    let c = evolution::aes_optimized();
     assert!(verifier::truth_table_check(&c, &sbox, 8));
+    let (ok, r) = verifier::audit(&c, &sbox, 8);
+    assert!(ok, "{}", r);
+    assert_eq!(c.and_count(), 32);
+}
+
+#[test]
+fn zkp_cube_truth_table() {
+    let sbox = sboxes::zkp_cube_sbox();
+    let c0 = evolution::anf_circuit(&sbox, 8, 8);
+    let c = evolution::slp_compress(&c0);
+    assert!(verifier::truth_table_check(&c, &sbox, 8));
+    let (ok, r) = verifier::audit(&c, &sbox, 8);
+    assert!(ok, "{}", r);
+    assert!(c.and_count() < 30, "and_count {} >= 30", c.and_count());
+    let t = verifier::confirmed_t(&c, &sbox, 8);
+    assert!(t.abs() < 4.5, "t={}", t);
 }

@@ -102,6 +102,13 @@ pub fn export(path: &str, epochs: usize, sbox_name: &str, metrics: Vec<EpochMetr
     report.push_str(&format!("- Side-Channel Leakers blocked: {}\n", chain.rejected_leak));
     report.push_str(&format!("- Goodhart No-Op Spammers blocked: {}\n", chain.rejected_spam));
     report.push_str(&format!("- Invalid-Board Griefers blocked: {}\n", chain.rejected_griefer));
+    report.push_str("\n## Primitive Targets\n\n");
+    report.push_str("| Primitive | Target ANDs |\n|---|---|\n");
+    report.push_str("| PRESENT-4 | 4 |\n");
+    report.push_str("| ASCON-5 | 5 |\n");
+    report.push_str("| KECCAK-CHI-5 | 5 (depth 1) |\n");
+    report.push_str("| ZKP-CUBE-8 | 11-16 |\n");
+    report.push_str("| AES-8 | 32 |\n\n");
     report.push_str("\n## Verified Optimal Circuit\n\n");
     if let Some(c) = &best {
         report.push_str("```\n");
