@@ -1,23 +1,41 @@
-import argparse
 import json
 import os
 import random
-import sys
 
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
-LOG_PATH = os.path.join(ROOT, "telemetry_log.json")
+ROOT = Path(__file__).resolve().parent.parent if False else None
+from pathlib import Path
+ROOT = Path(__file__).resolve().parent.parent
+BENCH = ROOT / "benchmarks"
+DOCS = ROOT / "docs"
+LOG_PATH = ROOT / "telemetry_log.json"
 
 
-def load_data(demo=False):
-    if demo or not os.path.exists(LOG_PATH):
-        return mock_data()
-    with open(LOG_PATH) as f:
-        return json.load(f)
+PRESETS = {
+    "AES-8 (Rijndael S-Box — 32-AND Boyar-Peralta Record)": {
+        "json": BENCH / "aes_150ep.json",
+        "report": DOCS / "BENCHMARK_REPORT.md",
+        "target": 32,
+    },
+    "ZKP-CUBE-8 (GF(2^8) x^3 SNARK/STARK Map)": {
+        "json": BENCH / "zkp_cube_100ep.json",
+        "report": DOCS / "ZKP_CUBE_REPORT.md",
+        "target": 28,
+    },
+    "KECCAK-CHI-5 (Post-Quantum SHA-3 Row Layer)": {
+        "json": BENCH / "keccak_50ep.json",
+        "report": DOCS / "KECCAK_REPORT.md",
+        "target": 5,
+    },
+}
+
+TARGETS = {
+    "PRESENT-4": 4, "ASCON-5": 5, "KECCAK-CHI-5": 5,
+    "ZKP-CUBE-8": 28, "AES-8": 32,
+}
 
 
 def mock_data():
@@ -29,6 +47,7 @@ def mock_data():
         history.append({
             "epoch": e,
             "best_and_count": best,
+            "best_and_depth": 3,
             "gene_library_size": 1 + e // 3,
             "t_stat": round(random.uniform(0.5, 4.0), 3),
             "accepted": e + 1,
@@ -53,6 +72,7 @@ def mock_data():
         "outputs": [4, 5, 6, 7],
     }
     return {
+        "sbox": "mock",
         "epochs": 50,
         "history": history,
         "gene_library": lib,
@@ -61,43 +81,52 @@ def mock_data():
     }
 
 
-def find_log_path():
-    for cand in ["telemetry_log.json", os.path.join("..", "telemetry_log.json")]:
-        if os.path.exists(cand):
-            return cand
-    return None
+def load_data(choice, uploaded):
+    demo_active = False
+    data = None
+    if uploaded is not None:
+        try:
+            data = json.load(uploaded)
+        except Exception:
+            st.sidebar.error("Invalid JSON file")
+    elif choice == "Upload Custom telemetry_log.json":
+        if LOG_PATH.exists():
+            with open(LOG_PATH) as f:
+                data = json.load(f)
+        else:
+            data = mock_data()
+            demo_active = True
+    else:
+        preset = PRESETS.get(choice)
+        if preset and preset["json"].exists():
+            with open(preset["json"]) as f:
+                data = json.load(f)
+        else:
+            data = mock_data()
+            demo_active = True
+    if data is None:
+        data = mock_data()
+        demo_active = True
+    return data, demo_active
 
 
 def main():
     st.set_page_config(page_title="Packet Chess PoUW", layout="wide")
     st.title("Public Ledger Health Checker")
 
+    choice = st.sidebar.selectbox("Benchmark", list(PRESETS.keys()) + ["Upload Custom telemetry_log.json"])
+    uploaded = None
+    if choice == "Upload Custom telemetry_log.json":
+        uploaded = st.sidebar.file_uploader("Upload custom telemetry_log.json", type=["json"])
 
     auto = st.sidebar.checkbox("Auto-refresh", value=False)
     if auto and hasattr(st, "rerun"):
         st.rerun()
 
-    uploaded = st.sidebar.file_uploader("Upload custom telemetry_log.json", type=["json"])
-
-    data = None
-    demo_active = False
-    if uploaded is not None:
-        try:
-            data = json.load(uploaded)
-        except Exception:
-            st.sidebar.error("Invalid JSON file")
-            data = None
-    if data is None:
-        path = find_log_path()
-        if path is not None:
-            with open(path) as f:
-                data = json.load(f)
-        else:
-            data = mock_data()
-            demo_active = True
-
+    data, demo_active = load_data(choice, uploaded)
     if demo_active:
-        st.info("Simulated demo data is active (no telemetry_log.json found).")
+        st.info("Simulated demo data is active (selected file missing).")
+
     st.caption(f"Target S-Box: {str(data.get('sbox', 'unknown')).upper()}")
 
     hist = pd.DataFrame(data["history"])
@@ -107,14 +136,15 @@ def main():
     c1, c2, c3, c4 = st.columns(4)
     c1.metric("Epochs", data.get("epochs", len(hist)))
     c2.metric("Best AND count", data.get("best_and_count"))
-    c2b = c2
-    # and_depth from last history if present
-    last_depth = None
     if not hist.empty and "best_and_depth" in hist.columns:
-        last_depth = int(hist["best_and_depth"].iloc[-1])
-    c2.metric("Best AND depth", last_depth)
+        c2.metric("Best AND depth", int(hist["best_and_depth"].iloc[-1]))
     c3.metric("gene_library size", len(lib))
     c4.metric("Total rejected", int(hist["rejected"].iloc[-1]) if not hist.empty else 0)
+
+    # Comparison banner
+    target = PRESETS.get(choice, {}).get("target") if choice in PRESETS else None
+    if target is not None:
+        st.info(f"Achieved {data.get('best_and_count')} ANDs vs academic target {target}.")
 
     # AND reduction curve
     if not hist.empty:
@@ -140,16 +170,16 @@ def main():
         fig3.update_layout(title="Welch |t|-statistic", xaxis_title="Epoch", yaxis_title="t")
         st.plotly_chart(fig3, use_container_width=True)
 
-    # Benchmark report
+    # Synchronized report
     report_path = None
-    for cand in ["docs/BENCHMARK_REPORT.md", os.path.join("..", "docs", "BENCHMARK_REPORT.md"), "BENCHMARK_REPORT.md"]:
-        if os.path.exists(cand):
-            report_path = cand
-            break
-    if report_path:
-        with st.expander("Full Cryptographic Audit Report"):
+    if choice in PRESETS:
+        report_path = PRESETS[choice]["report"]
+    with st.expander("Full Cryptographic Audit Report"):
+        if report_path and Path(report_path).exists():
             with open(report_path) as f:
                 st.markdown(f.read())
+        else:
+            st.write("No report available.")
 
     # Circuit DNA inspector
     st.subheader("Circuit DNA Assembly Inspector")

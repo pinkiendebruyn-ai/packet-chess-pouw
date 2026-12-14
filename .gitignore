@@ -3,3 +3,5 @@ Cargo.lock
 telemetry_log.json
 __pycache__/
 .venv/
+
+!benchmarks/*.json

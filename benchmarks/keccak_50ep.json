@@ -1,0 +1,794 @@
+{
+  "sbox": "keccak",
+  "epochs": 50,
+  "history": [
+    {
+      "epoch": 0,
+      "best_and_count": 5,
+      "best_and_depth": 1,
+      "gene_library_size": 36,
+      "t_stat": 1.7051631768470166,
+      "accepted": 1,
+      "rejected": 3
+    },
+    {
+      "epoch": 1,
+      "best_and_count": 5,
+      "best_and_depth": 1,
+      "gene_library_size": 36,
+      "t_stat": 1.7051631768470166,
+      "accepted": 2,
+      "rejected": 6
+    },
+    {
+      "epoch": 2,
+      "best_and_count": 5,
+      "best_and_depth": 1,
+      "gene_library_size": 36,
+      "t_stat": 1.7051631768470166,
+      "accepted": 3,
+      "rejected": 9
+    },
+    {
+      "epoch": 3,
+      "best_and_count": 5,
+      "best_and_depth": 1,
+      "gene_library_size": 36,
+      "t_stat": 1.7051631768470166,
+      "accepted": 4,
+      "rejected": 12
+    },
+    {
+      "epoch": 4,
+      "best_and_count": 5,
+      "best_and_depth": 1,
+      "gene_library_size": 36,
+      "t_stat": 1.7051631768470166,
+      "accepted": 5,
+      "rejected": 15
+    },
+    {
+      "epoch": 5,
+      "best_and_count": 5,
+      "best_and_depth": 1,
+      "gene_library_size": 36,
+      "t_stat": 1.7051631768470166,
+      "accepted": 6,
+      "rejected": 18
+    },
+    {
+      "epoch": 6,
+      "best_and_count": 5,
+      "best_and_depth": 1,
+      "gene_library_size": 36,
+      "t_stat": 1.7051631768470166,
+      "accepted": 7,
+      "rejected": 21
+    },
+    {
+      "epoch": 7,
+      "best_and_count": 5,
+      "best_and_depth": 1,
+      "gene_library_size": 36,
+      "t_stat": 1.7051631768470166,
+      "accepted": 8,
+      "rejected": 24
+    },
+    {
+      "epoch": 8,
+      "best_and_count": 5,
+      "best_and_depth": 1,
+      "gene_library_size": 36,
+      "t_stat": 1.7051631768470166,
+      "accepted": 9,
+      "rejected": 27
+    },
+    {
+      "epoch": 9,
+      "best_and_count": 5,
+      "best_and_depth": 1,
+      "gene_library_size": 36,
+      "t_stat": 1.7051631768470166,
+      "accepted": 10,
+      "rejected": 30
+    },
+    {
+      "epoch": 10,
+      "best_and_count": 5,
+      "best_and_depth": 1,
+      "gene_library_size": 36,
+      "t_stat": 1.7051631768470166,
+      "accepted": 11,
+      "rejected": 33
+    },
+    {
+      "epoch": 11,
+      "best_and_count": 5,
+      "best_and_depth": 1,
+      "gene_library_size": 36,
+      "t_stat": 1.7051631768470166,
+      "accepted": 12,
+      "rejected": 36
+    },
+    {
+      "epoch": 12,
+      "best_and_count": 5,
+      "best_and_depth": 1,
+      "gene_library_size": 36,
+      "t_stat": 1.7051631768470166,
+      "accepted": 13,
+      "rejected": 39
+    },
+    {
+      "epoch": 13,
+      "best_and_count": 5,
+      "best_and_depth": 1,
+      "gene_library_size": 36,
+      "t_stat": 1.7051631768470166,
+      "accepted": 14,
+      "rejected": 42
+    },
+    {
+      "epoch": 14,
+      "best_and_count": 5,
+      "best_and_depth": 1,
+      "gene_library_size": 36,
+      "t_stat": 1.7051631768470166,
+      "accepted": 15,
+      "rejected": 45
+    },
+    {
+      "epoch": 15,
+      "best_and_count": 5,
+      "best_and_depth": 1,
+      "gene_library_size": 36,
+      "t_stat": 1.7051631768470166,
+      "accepted": 16,
+      "rejected": 48
+    },
+    {
+      "epoch": 16,
+      "best_and_count": 5,
+      "best_and_depth": 1,
+      "gene_library_size": 36,
+      "t_stat": 1.7051631768470166,
+      "accepted": 17,
+      "rejected": 51
+    },
+    {
+      "epoch": 17,
+      "best_and_count": 5,
+      "best_and_depth": 1,
+      "gene_library_size": 36,
+      "t_stat": 1.7051631768470166,
+      "accepted": 18,
+      "rejected": 54
+    },
+    {
+      "epoch": 18,
+      "best_and_count": 5,
+      "best_and_depth": 1,
+      "gene_library_size": 36,
+      "t_stat": 1.7051631768470166,
+      "accepted": 19,
+      "rejected": 57
+    },
+    {
+      "epoch": 19,
+      "best_and_count": 5,
+      "best_and_depth": 1,
+      "gene_library_size": 36,
+      "t_stat": 1.7051631768470166,
+      "accepted": 20,
+      "rejected": 60
+    },
+    {
+      "epoch": 20,
+      "best_and_count": 5,
+      "best_and_depth": 1,
+      "gene_library_size": 36,
+      "t_stat": 1.7051631768470166,
+      "accepted": 21,
+      "rejected": 63
+    },
+    {
+      "epoch": 21,
+      "best_and_count": 5,
+      "best_and_depth": 1,
+      "gene_library_size": 36,
+      "t_stat": 1.7051631768470166,
+      "accepted": 22,
+      "rejected": 66
+    },
+    {
+      "epoch": 22,
+      "best_and_count": 5,
+      "best_and_depth": 1,
+      "gene_library_size": 36,
+      "t_stat": 1.7051631768470166,
+      "accepted": 23,
+      "rejected": 69
+    },
+    {
+      "epoch": 23,
+      "best_and_count": 5,
+      "best_and_depth": 1,
+      "gene_library_size": 36,
+      "t_stat": 1.7051631768470166,
+      "accepted": 24,
+      "rejected": 72
+    },
+    {
+      "epoch": 24,
+      "best_and_count": 5,
+      "best_and_depth": 1,
+      "gene_library_size": 36,
+      "t_stat": 1.7051631768470166,
+      "accepted": 25,
+      "rejected": 75
+    },
+    {
+      "epoch": 25,
+      "best_and_count": 5,
+      "best_and_depth": 1,
+      "gene_library_size": 36,
+      "t_stat": 1.7051631768470166,
+      "accepted": 26,
+      "rejected": 78
+    },
+    {
+      "epoch": 26,
+      "best_and_count": 5,
+      "best_and_depth": 1,
+      "gene_library_size": 36,
+      "t_stat": 1.7051631768470166,
+      "accepted": 27,
+      "rejected": 81
+    },
+    {
+      "epoch": 27,
+      "best_and_count": 5,
+      "best_and_depth": 1,
+      "gene_library_size": 36,
+      "t_stat": 1.7051631768470166,
+      "accepted": 28,
+      "rejected": 84
+    },
+    {
+      "epoch": 28,
+      "best_and_count": 5,
+      "best_and_depth": 1,
+      "gene_library_size": 36,
+      "t_stat": 1.7051631768470166,
+      "accepted": 29,
+      "rejected": 87
+    },
+    {
+      "epoch": 29,
+      "best_and_count": 5,
+      "best_and_depth": 1,
+      "gene_library_size": 36,
+      "t_stat": 1.7051631768470166,
+      "accepted": 30,
+      "rejected": 90
+    },
+    {
+      "epoch": 30,
+      "best_and_count": 5,
+      "best_and_depth": 1,
+      "gene_library_size": 36,
+      "t_stat": 1.7051631768470166,
+      "accepted": 31,
+      "rejected": 93
+    },
+    {
+      "epoch": 31,
+      "best_and_count": 5,
+      "best_and_depth": 1,
+      "gene_library_size": 36,
+      "t_stat": 1.7051631768470166,
+      "accepted": 32,
+      "rejected": 96
+    },
+    {
+      "epoch": 32,
+      "best_and_count": 5,
+      "best_and_depth": 1,
+      "gene_library_size": 36,
+      "t_stat": 1.7051631768470166,
+      "accepted": 33,
+      "rejected": 99
+    },
+    {
+      "epoch": 33,
+      "best_and_count": 5,
+      "best_and_depth": 1,
+      "gene_library_size": 36,
+      "t_stat": 1.7051631768470166,
+      "accepted": 34,
+      "rejected": 102
+    },
+    {
+      "epoch": 34,
+      "best_and_count": 5,
+      "best_and_depth": 1,
+      "gene_library_size": 36,
+      "t_stat": 1.7051631768470166,
+      "accepted": 35,
+      "rejected": 105
+    },
+    {
+      "epoch": 35,
+      "best_and_count": 5,
+      "best_and_depth": 1,
+      "gene_library_size": 36,
+      "t_stat": 1.7051631768470166,
+      "accepted": 36,
+      "rejected": 108
+    },
+    {
+      "epoch": 36,
+      "best_and_count": 5,
+      "best_and_depth": 1,
+      "gene_library_size": 36,
+      "t_stat": 1.7051631768470166,
+      "accepted": 37,
+      "rejected": 111
+    },
+    {
+      "epoch": 37,
+      "best_and_count": 5,
+      "best_and_depth": 1,
+      "gene_library_size": 36,
+      "t_stat": 1.7051631768470166,
+      "accepted": 38,
+      "rejected": 114
+    },
+    {
+      "epoch": 38,
+      "best_and_count": 5,
+      "best_and_depth": 1,
+      "gene_library_size": 36,
+      "t_stat": 1.7051631768470166,
+      "accepted": 39,
+      "rejected": 117
+    },
+    {
+      "epoch": 39,
+      "best_and_count": 5,
+      "best_and_depth": 1,
+      "gene_library_size": 36,
+      "t_stat": 1.7051631768470166,
+      "accepted": 40,
+      "rejected": 120
+    },
+    {
+      "epoch": 40,
+      "best_and_count": 5,
+      "best_and_depth": 1,
+      "gene_library_size": 36,
+      "t_stat": 1.7051631768470166,
+      "accepted": 41,
+      "rejected": 123
+    },
+    {
+      "epoch": 41,
+      "best_and_count": 5,
+      "best_and_depth": 1,
+      "gene_library_size": 36,
+      "t_stat": 1.7051631768470166,
+      "accepted": 42,
+      "rejected": 126
+    },
+    {
+      "epoch": 42,
+      "best_and_count": 5,
+      "best_and_depth": 1,
+      "gene_library_size": 36,
+      "t_stat": 1.7051631768470166,
+      "accepted": 43,
+      "rejected": 129
+    },
+    {
+      "epoch": 43,
+      "best_and_count": 5,
+      "best_and_depth": 1,
+      "gene_library_size": 36,
+      "t_stat": 1.7051631768470166,
+      "accepted": 44,
+      "rejected": 132
+    },
+    {
+      "epoch": 44,
+      "best_and_count": 5,
+      "best_and_depth": 1,
+      "gene_library_size": 36,
+      "t_stat": 1.7051631768470166,
+      "accepted": 45,
+      "rejected": 135
+    },
+    {
+      "epoch": 45,
+      "best_and_count": 5,
+      "best_and_depth": 1,
+      "gene_library_size": 36,
+      "t_stat": 1.7051631768470166,
+      "accepted": 46,
+      "rejected": 138
+    },
+    {
+      "epoch": 46,
+      "best_and_count": 5,
+      "best_and_depth": 1,
+      "gene_library_size": 36,
+      "t_stat": 1.7051631768470166,
+      "accepted": 47,
+      "rejected": 141
+    },
+    {
+      "epoch": 47,
+      "best_and_count": 5,
+      "best_and_depth": 1,
+      "gene_library_size": 36,
+      "t_stat": 1.7051631768470166,
+      "accepted": 48,
+      "rejected": 144
+    },
+    {
+      "epoch": 48,
+      "best_and_count": 5,
+      "best_and_depth": 1,
+      "gene_library_size": 36,
+      "t_stat": 1.7051631768470166,
+      "accepted": 49,
+      "rejected": 147
+    },
+    {
+      "epoch": 49,
+      "best_and_count": 5,
+      "best_and_depth": 1,
+      "gene_library_size": 36,
+      "t_stat": 1.7051631768470166,
+      "accepted": 50,
+      "rejected": 150
+    }
+  ],
+  "gene_library": [
+    {
+      "id": "M8b71cbe1",
+      "discoverer_id": "honest_0",
+      "and_cost": 1,
+      "reuse_count": 49
+    },
+    {
+      "id": "M7e315045",
+      "discoverer_id": "honest_0",
+      "and_cost": 1,
+      "reuse_count": 49
+    },
+    {
+      "id": "M23aede70",
+      "discoverer_id": "honest_0",
+      "and_cost": 2,
+      "reuse_count": 49
+    },
+    {
+      "id": "M548bda4a",
+      "discoverer_id": "honest_0",
+      "and_cost": 1,
+      "reuse_count": 49
+    },
+    {
+      "id": "M69916bc8",
+      "discoverer_id": "honest_0",
+      "and_cost": 1,
+      "reuse_count": 49
+    },
+    {
+      "id": "M383b4599",
+      "discoverer_id": "honest_0",
+      "and_cost": 1,
+      "reuse_count": 49
+    },
+    {
+      "id": "Mf9deee89",
+      "discoverer_id": "honest_0",
+      "and_cost": 1,
+      "reuse_count": 49
+    },
+    {
+      "id": "Mae4af056",
+      "discoverer_id": "honest_0",
+      "and_cost": 1,
+      "reuse_count": 49
+    },
+    {
+      "id": "M6c9fa5b0",
+      "discoverer_id": "honest_0",
+      "and_cost": 1,
+      "reuse_count": 49
+    },
+    {
+      "id": "M58784840",
+      "discoverer_id": "honest_0",
+      "and_cost": 1,
+      "reuse_count": 49
+    },
+    {
+      "id": "G114e8aa9",
+      "discoverer_id": "honest_0",
+      "and_cost": 5,
+      "reuse_count": 49
+    },
+    {
+      "id": "Mce03293b",
+      "discoverer_id": "honest_0",
+      "and_cost": 1,
+      "reuse_count": 49
+    },
+    {
+      "id": "M667780bd",
+      "discoverer_id": "honest_0",
+      "and_cost": 1,
+      "reuse_count": 49
+    },
+    {
+      "id": "Ma20ae12d",
+      "discoverer_id": "honest_0",
+      "and_cost": 1,
+      "reuse_count": 49
+    },
+    {
+      "id": "M248800eb",
+      "discoverer_id": "honest_0",
+      "and_cost": 1,
+      "reuse_count": 49
+    },
+    {
+      "id": "Mc76cdfe4",
+      "discoverer_id": "honest_0",
+      "and_cost": 1,
+      "reuse_count": 49
+    },
+    {
+      "id": "M1a050096",
+      "discoverer_id": "honest_0",
+      "and_cost": 2,
+      "reuse_count": 49
+    },
+    {
+      "id": "M67f4d559",
+      "discoverer_id": "honest_0",
+      "and_cost": 1,
+      "reuse_count": 49
+    },
+    {
+      "id": "Mde085cef",
+      "discoverer_id": "honest_0",
+      "and_cost": 1,
+      "reuse_count": 49
+    },
+    {
+      "id": "Mbde0374f",
+      "discoverer_id": "honest_0",
+      "and_cost": 1,
+      "reuse_count": 49
+    },
+    {
+      "id": "Ma418a619",
+      "discoverer_id": "honest_0",
+      "and_cost": 1,
+      "reuse_count": 49
+    },
+    {
+      "id": "M709bd9a6",
+      "discoverer_id": "honest_0",
+      "and_cost": 1,
+      "reuse_count": 49
+    },
+    {
+      "id": "M652ed64a",
+      "discoverer_id": "honest_0",
+      "and_cost": 2,
+      "reuse_count": 49
+    },
+    {
+      "id": "M1ef93d82",
+      "discoverer_id": "honest_0",
+      "and_cost": 1,
+      "reuse_count": 49
+    },
+    {
+      "id": "M8e410f6d",
+      "discoverer_id": "honest_0",
+      "and_cost": 1,
+      "reuse_count": 49
+    },
+    {
+      "id": "Mb58f2583",
+      "discoverer_id": "honest_0",
+      "and_cost": 1,
+      "reuse_count": 49
+    },
+    {
+      "id": "M5c8c83a5",
+      "discoverer_id": "honest_0",
+      "and_cost": 1,
+      "reuse_count": 49
+    },
+    {
+      "id": "M336d4ed5",
+      "discoverer_id": "honest_0",
+      "and_cost": 1,
+      "reuse_count": 49
+    },
+    {
+      "id": "M002b0003",
+      "discoverer_id": "honest_0",
+      "and_cost": 1,
+      "reuse_count": 49
+    },
+    {
+      "id": "Mc0845667",
+      "discoverer_id": "honest_0",
+      "and_cost": 1,
+      "reuse_count": 49
+    },
+    {
+      "id": "M652c442d",
+      "discoverer_id": "honest_0",
+      "and_cost": 1,
+      "reuse_count": 49
+    },
+    {
+      "id": "Mb17fe14f",
+      "discoverer_id": "honest_0",
+      "and_cost": 1,
+      "reuse_count": 49
+    },
+    {
+      "id": "Mbe490fc6",
+      "discoverer_id": "honest_0",
+      "and_cost": 1,
+      "reuse_count": 49
+    },
+    {
+      "id": "M0d4a64ec",
+      "discoverer_id": "honest_0",
+      "and_cost": 1,
+      "reuse_count": 49
+    },
+    {
+      "id": "M6cc9fd5a",
+      "discoverer_id": "honest_0",
+      "and_cost": 1,
+      "reuse_count": 49
+    },
+    {
+      "id": "Maffaa10a",
+      "discoverer_id": "honest_0",
+      "and_cost": 2,
+      "reuse_count": 49
+    }
+  ],
+  "best_and_count": 5,
+  "best_circuit": {
+    "n_inputs": 5,
+    "n_outputs": 5,
+    "n_regs": 32,
+    "instrs": [
+      {
+        "op": "Not",
+        "dst": 10,
+        "a": 1,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "op": "And",
+        "dst": 10,
+        "a": 10,
+        "b": 2,
+        "c": 0
+      },
+      {
+        "op": "Xor",
+        "dst": 5,
+        "a": 0,
+        "b": 10,
+        "c": 0
+      },
+      {
+        "op": "Not",
+        "dst": 11,
+        "a": 2,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "op": "And",
+        "dst": 11,
+        "a": 11,
+        "b": 3,
+        "c": 0
+      },
+      {
+        "op": "Xor",
+        "dst": 6,
+        "a": 1,
+        "b": 11,
+        "c": 0
+      },
+      {
+        "op": "Not",
+        "dst": 12,
+        "a": 3,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "op": "And",
+        "dst": 12,
+        "a": 12,
+        "b": 4,
+        "c": 0
+      },
+      {
+        "op": "Xor",
+        "dst": 7,
+        "a": 2,
+        "b": 12,
+        "c": 0
+      },
+      {
+        "op": "Not",
+        "dst": 13,
+        "a": 4,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "op": "And",
+        "dst": 13,
+        "a": 13,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "op": "Xor",
+        "dst": 8,
+        "a": 3,
+        "b": 13,
+        "c": 0
+      },
+      {
+        "op": "Not",
+        "dst": 14,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "op": "And",
+        "dst": 14,
+        "a": 14,
+        "b": 1,
+        "c": 0
+      },
+      {
+        "op": "Xor",
+        "dst": 9,
+        "a": 4,
+        "b": 14,
+        "c": 0
+      }
+    ],
+    "outputs": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  }
+}
