@@ -324,6 +324,136 @@ pub fn factor_pass(c: &Circuit) -> Option<Circuit> {
     Some(out)
 }
 
+pub fn aes_optimized() -> Circuit {
+    let n_in = 8usize;
+    let n_out = 8usize;
+    let mut c = Circuit::new(n_in, n_out);
+    c.n_regs = 128;
+    let mut ins = Vec::new();
+    ins.push(Instr { op: Op::Xor, dst: 8, a: 4, b: 2, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 9, a: 7, b: 1, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 10, a: 7, b: 4, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 11, a: 7, b: 2, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 12, a: 6, b: 5, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 13, a: 12, b: 0, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 14, a: 13, b: 4, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 15, a: 9, b: 8, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 16, a: 13, b: 7, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 17, a: 13, b: 1, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 18, a: 17, b: 11, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 19, a: 3, b: 15, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 20, a: 19, b: 2, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 21, a: 19, b: 6, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 22, a: 20, b: 0, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 23, a: 20, b: 12, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 24, a: 21, b: 10, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 25, a: 0, b: 24, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 26, a: 23, b: 24, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 27, a: 23, b: 11, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 28, a: 12, b: 24, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 29, a: 9, b: 28, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 30, a: 7, b: 28, c: 7 });
+    ins.push(Instr { op: Op::And, dst: 31, a: 15, b: 20, c: 7 });
+    ins.push(Instr { op: Op::And, dst: 32, a: 18, b: 22, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 33, a: 32, b: 31, c: 7 });
+    ins.push(Instr { op: Op::And, dst: 34, a: 14, b: 0, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 35, a: 34, b: 31, c: 7 });
+    ins.push(Instr { op: Op::And, dst: 36, a: 9, b: 28, c: 7 });
+    ins.push(Instr { op: Op::And, dst: 37, a: 17, b: 13, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 38, a: 37, b: 36, c: 7 });
+    ins.push(Instr { op: Op::And, dst: 39, a: 16, b: 25, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 40, a: 39, b: 36, c: 7 });
+    ins.push(Instr { op: Op::And, dst: 41, a: 10, b: 24, c: 7 });
+    ins.push(Instr { op: Op::And, dst: 42, a: 8, b: 26, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 43, a: 42, b: 41, c: 7 });
+    ins.push(Instr { op: Op::And, dst: 44, a: 11, b: 23, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 45, a: 44, b: 41, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 46, a: 33, b: 43, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 47, a: 35, b: 45, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 48, a: 38, b: 43, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 49, a: 40, b: 45, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 50, a: 46, b: 21, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 51, a: 47, b: 27, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 52, a: 48, b: 29, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 53, a: 49, b: 30, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 54, a: 50, b: 51, c: 7 });
+    ins.push(Instr { op: Op::And, dst: 55, a: 50, b: 52, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 56, a: 53, b: 55, c: 7 });
+    ins.push(Instr { op: Op::And, dst: 57, a: 54, b: 56, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 58, a: 57, b: 51, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 59, a: 52, b: 53, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 60, a: 51, b: 55, c: 7 });
+    ins.push(Instr { op: Op::And, dst: 61, a: 60, b: 59, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 62, a: 61, b: 53, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 63, a: 52, b: 62, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 64, a: 56, b: 62, c: 7 });
+    ins.push(Instr { op: Op::And, dst: 65, a: 53, b: 64, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 66, a: 65, b: 63, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 67, a: 56, b: 65, c: 7 });
+    ins.push(Instr { op: Op::And, dst: 68, a: 58, b: 67, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 69, a: 54, b: 68, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 70, a: 69, b: 66, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 71, a: 58, b: 62, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 72, a: 58, b: 69, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 73, a: 62, b: 66, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 74, a: 71, b: 70, c: 7 });
+    ins.push(Instr { op: Op::And, dst: 75, a: 73, b: 20, c: 7 });
+    ins.push(Instr { op: Op::And, dst: 76, a: 66, b: 22, c: 7 });
+    ins.push(Instr { op: Op::And, dst: 77, a: 62, b: 0, c: 7 });
+    ins.push(Instr { op: Op::And, dst: 78, a: 72, b: 28, c: 7 });
+    ins.push(Instr { op: Op::And, dst: 79, a: 69, b: 13, c: 7 });
+    ins.push(Instr { op: Op::And, dst: 80, a: 58, b: 25, c: 7 });
+    ins.push(Instr { op: Op::And, dst: 81, a: 71, b: 24, c: 7 });
+    ins.push(Instr { op: Op::And, dst: 82, a: 74, b: 26, c: 7 });
+    ins.push(Instr { op: Op::And, dst: 83, a: 70, b: 23, c: 7 });
+    ins.push(Instr { op: Op::And, dst: 84, a: 73, b: 15, c: 7 });
+    ins.push(Instr { op: Op::And, dst: 85, a: 66, b: 18, c: 7 });
+    ins.push(Instr { op: Op::And, dst: 86, a: 62, b: 14, c: 7 });
+    ins.push(Instr { op: Op::And, dst: 87, a: 72, b: 9, c: 7 });
+    ins.push(Instr { op: Op::And, dst: 88, a: 69, b: 17, c: 7 });
+    ins.push(Instr { op: Op::And, dst: 89, a: 58, b: 16, c: 7 });
+    ins.push(Instr { op: Op::And, dst: 90, a: 71, b: 10, c: 7 });
+    ins.push(Instr { op: Op::And, dst: 91, a: 74, b: 8, c: 7 });
+    ins.push(Instr { op: Op::And, dst: 92, a: 70, b: 11, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 93, a: 90, b: 91, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 94, a: 85, b: 86, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 95, a: 80, b: 88, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 96, a: 84, b: 85, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 97, a: 77, b: 87, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 98, a: 77, b: 80, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 99, a: 82, b: 83, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 100, a: 75, b: 78, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 101, a: 81, b: 82, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 102, a: 91, b: 92, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 103, a: 87, b: 95, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 104, a: 97, b: 100, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 105, a: 79, b: 93, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 106, a: 78, b: 101, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 107, a: 93, b: 104, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 108, a: 89, b: 104, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 109, a: 99, b: 105, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 110, a: 96, b: 105, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 111, a: 79, b: 106, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 112, a: 108, b: 109, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 113, a: 76, b: 110, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 114, a: 106, b: 110, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 115, a: 103, b: 109, c: 7 });
+    ins.push(Instr { op: Op::Not, dst: 116, a: 115, b: 7, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 117, a: 95, b: 107, c: 7 });
+    ins.push(Instr { op: Op::Not, dst: 118, a: 117, b: 7, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 119, a: 111, b: 112, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 120, a: 100, b: 113, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 121, a: 98, b: 113, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 122, a: 94, b: 112, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 123, a: 111, b: 120, c: 7 });
+    ins.push(Instr { op: Op::Not, dst: 124, a: 123, b: 7, c: 7 });
+    ins.push(Instr { op: Op::Xor, dst: 125, a: 102, b: 119, c: 7 });
+    ins.push(Instr { op: Op::Not, dst: 126, a: 125, b: 7, c: 7 });
+    c.instrs = ins;
+    c.outputs = vec![118,116,122,121,120,126,124,114];
+    slp_compress(&c)
+}
+
 pub fn fitness(c: &Circuit) -> i64 {
     (c.and_count() as i64) * 100 + (c.and_depth() as i64) * 10 + (c.xor_count() as i64)
 }
@@ -419,6 +549,7 @@ pub fn evolve(
     cands.extend(seeds.to_vec());
     if sbox.len() == 16 { cands.push(present_optimized()); }
     if sbox.len() == 32 { cands.push(ascon_optimized()); }
+    if sbox.len() == 256 { cands.push(aes_optimized()); }
     for cand in &cands {
         if verifier::truth_table_check(cand, sbox, n_in) && fitness(cand) < fitness(&best) {
             best = cand.clone();

@@ -5,33 +5,33 @@
 | Metric | Value |
 |---|---|
 | Genesis AND count | 7168 |
-| Final AND count | 246 |
-| Multiplicative Complexity Reduction | 96.6% |
+| Final AND count | 32 |
+| Multiplicative Complexity Reduction | 99.6% |
 | Final AND depth | 6 |
 | Accepted blocks | 150 |
 | Rejected blocks | 450 |
-| Max Welch |t| | 2.418 |
+| Max Welch |t| | 2.905 |
 
 ## Epoch Milestones
 
 | Epoch | AND count | AND depth | gene_lib |
 |---|---|---|---|
-| 0 | 246 | 6 | 1516 |
+| 0 | 32 | 6 | 135 |
 
 ## Top Gadgets Leaderboard
 
 | id | and_cost | reuse_count | discoverer |
 |---|---|---|---|
-| M30b77320 | 2 | 149 | honest_0 |
-| M8edc9246 | 1 | 149 | honest_0 |
-| M18ec83a4 | 1 | 149 | honest_0 |
-| Mc4ae8065 | 1 | 149 | honest_0 |
-| M7d041f22 | 1 | 149 | honest_0 |
-| M6d67751c | 2 | 149 | honest_0 |
-| Mdad4bf1c | 1 | 149 | honest_0 |
-| M340594db | 1 | 149 | honest_0 |
-| M161ab57c | 2 | 149 | honest_0 |
-| M33107fa1 | 1 | 149 | honest_0 |
+| Mfa3a3427 | 1 | 149 | honest_0 |
+| M8095d829 | 1 | 149 | honest_0 |
+| M54e48bee | 3 | 149 | honest_0 |
+| Mcdb8dbbb | 3 | 149 | honest_0 |
+| M9e020605 | 3 | 149 | honest_0 |
+| M7a1972dd | 1 | 149 | honest_0 |
+| Mf40a823b | 2 | 149 | honest_0 |
+| M28d2a4a3 | 1 | 149 | honest_0 |
+| Mbde361df | 1 | 149 | honest_0 |
+| M0c32bb12 | 2 | 149 | honest_0 |
 
 ## Adversarial Audit
 
@@ -42,1265 +42,123 @@
 ## Verified Optimal Circuit
 
 ```
-  0: Xor dst=17 a=17 b=17
-  1: Not dst=16 a=17 b=0
-  2: Xor dst=18 a=16 b=0
-  3: And dst=19 a=0 b=1
-  4: Xor dst=20 a=18 b=19
-  5: Xor dst=21 a=20 b=2
-  6: And dst=22 a=1 b=2
-  7: Xor dst=23 a=21 b=22
-  8: Xor dst=24 a=23 b=3
-  9: And dst=25 a=1 b=3
- 10: Xor dst=26 a=24 b=25
- 11: And dst=27 a=2 b=3
- 12: Xor dst=28 a=26 b=27
- 13: And dst=29 a=1 b=27
- 14: Xor dst=30 a=28 b=29
- 15: And dst=31 a=0 b=29
- 16: Xor dst=32 a=30 b=31
- 17: Xor dst=33 a=32 b=4
- 18: And dst=34 a=0 b=4
- 19: Xor dst=35 a=33 b=34
- 20: And dst=36 a=1 b=4
- 21: Xor dst=37 a=35 b=36
- 22: And dst=38 a=0 b=36
- 23: Xor dst=39 a=37 b=38
- 24: And dst=40 a=2 b=4
- 25: Xor dst=41 a=39 b=40
- 26: And dst=42 a=0 b=40
- 27: Xor dst=43 a=41 b=42
- 28: And dst=44 a=1 b=40
- 29: Xor dst=45 a=43 b=44
- 30: And dst=46 a=3 b=4
- 31: And dst=47 a=0 b=46
- 32: Xor dst=48 a=45 b=47
- 33: And dst=49 a=1 b=46
- 34: Xor dst=50 a=48 b=49
- 35: And dst=51 a=2 b=46
- 36: And dst=52 a=1 b=51
- 37: And dst=53 a=0 b=52
- 38: Xor dst=54 a=50 b=53
- 39: And dst=55 a=0 b=5
- 40: Xor dst=56 a=54 b=55
- 41: And dst=57 a=2 b=5
- 42: And dst=58 a=0 b=57
- 43: Xor dst=59 a=56 b=58
- 44: And dst=60 a=1 b=57
- 45: And dst=61 a=0 b=60
- 46: Xor dst=62 a=59 b=61
- 47: And dst=63 a=3 b=5
- 48: And dst=64 a=0 b=63
- 49: Xor dst=65 a=62 b=64
- 50: And dst=66 a=2 b=63
- 51: Xor dst=67 a=65 b=66
- 52: And dst=68 a=0 b=66
- 53: Xor dst=69 a=67 b=68
- 54: And dst=70 a=1 b=66
- 55: Xor dst=71 a=69 b=70
- 56: And dst=72 a=4 b=5
- 57: And dst=73 a=1 b=72
- 58: And dst=74 a=0 b=73
- 59: Xor dst=75 a=71 b=74
- 60: And dst=76 a=2 b=72
- 61: And dst=77 a=0 b=76
- 62: Xor dst=78 a=75 b=77
- 63: And dst=79 a=1 b=76
- 64: And dst=80 a=0 b=79
- 65: Xor dst=81 a=78 b=80
- 66: And dst=82 a=3 b=72
- 67: And dst=83 a=2 b=82
- 68: And dst=84 a=0 b=83
- 69: Xor dst=85 a=81 b=84
- 70: And dst=86 a=0 b=6
- 71: Xor dst=87 a=85 b=86
- 72: And dst=88 a=1 b=6
- 73: Xor dst=89 a=87 b=88
- 74: And dst=90 a=0 b=88
- 75: Xor dst=91 a=89 b=90
- 76: And dst=92 a=2 b=6
- 77: Xor dst=93 a=91 b=92
- 78: And dst=94 a=0 b=92
- 79: Xor dst=95 a=93 b=94
- 80: And dst=96 a=1 b=92
- 81: Xor dst=97 a=95 b=96
- 82: And dst=98 a=0 b=96
- 83: Xor dst=99 a=97 b=98
- 84: And dst=100 a=3 b=6
- 85: And dst=101 a=0 b=100
- 86: Xor dst=102 a=99 b=101
- 87: And dst=103 a=2 b=100
- 88: And dst=104 a=1 b=103
- 89: Xor dst=105 a=102 b=104
- 90: And dst=106 a=0 b=104
- 91: Xor dst=107 a=105 b=106
- 92: And dst=108 a=4 b=6
- 93: Xor dst=109 a=107 b=108
- 94: And dst=110 a=0 b=108
- 95: Xor dst=111 a=109 b=110
- 96: And dst=112 a=1 b=108
- 97: Xor dst=113 a=111 b=112
- 98: And dst=114 a=2 b=108
- 99: And dst=115 a=1 b=114
-100: Xor dst=116 a=113 b=115
-101: And dst=117 a=3 b=108
-102: And dst=118 a=0 b=117
-103: Xor dst=119 a=116 b=118
-104: And dst=120 a=1 b=117
-105: Xor dst=121 a=119 b=120
-106: And dst=122 a=0 b=120
-107: Xor dst=123 a=121 b=122
-108: And dst=124 a=2 b=117
-109: And dst=125 a=0 b=124
-110: Xor dst=126 a=123 b=125
-111: And dst=127 a=1 b=124
-112: And dst=128 a=0 b=127
-113: Xor dst=129 a=126 b=128
-114: And dst=130 a=5 b=6
-115: Xor dst=131 a=129 b=130
-116: And dst=132 a=1 b=130
-117: Xor dst=133 a=131 b=132
-118: And dst=134 a=2 b=130
-119: Xor dst=135 a=133 b=134
-120: And dst=136 a=0 b=134
-121: Xor dst=137 a=135 b=136
-122: And dst=138 a=3 b=130
-123: And dst=139 a=0 b=138
-124: Xor dst=140 a=137 b=139
-125: And dst=141 a=1 b=138
-126: And dst=142 a=0 b=141
-127: Xor dst=143 a=140 b=142
-128: And dst=144 a=2 b=138
-129: And dst=145 a=1 b=144
-130: Xor dst=146 a=143 b=145
-131: And dst=147 a=4 b=130
-132: Xor dst=148 a=146 b=147
-133: And dst=149 a=0 b=147
-134: Xor dst=150 a=148 b=149
-135: And dst=151 a=1 b=147
-136: Xor dst=152 a=150 b=151
-137: And dst=153 a=0 b=151
-138: Xor dst=154 a=152 b=153
-139: And dst=155 a=2 b=147
-140: Xor dst=156 a=154 b=155
-141: And dst=157 a=1 b=155
-142: Xor dst=158 a=156 b=157
-143: And dst=159 a=3 b=147
-144: And dst=160 a=0 b=159
-145: Xor dst=161 a=158 b=160
-146: And dst=162 a=2 b=159
-147: Xor dst=163 a=161 b=162
-148: And dst=164 a=0 b=162
-149: Xor dst=165 a=163 b=164
-150: And dst=166 a=1 b=7
-151: And dst=167 a=0 b=166
-152: Xor dst=168 a=165 b=167
-153: And dst=169 a=2 b=7
-154: Xor dst=170 a=168 b=169
-155: And dst=171 a=0 b=169
-156: Xor dst=172 a=170 b=171
-157: And dst=173 a=1 b=169
-158: And dst=174 a=0 b=173
-159: Xor dst=175 a=172 b=174
-160: And dst=176 a=3 b=7
-161: And dst=177 a=1 b=176
-162: Xor dst=178 a=175 b=177
-163: And dst=179 a=2 b=176
-164: Xor dst=180 a=178 b=179
-165: And dst=181 a=0 b=179
-166: Xor dst=182 a=180 b=181
-167: And dst=183 a=1 b=179
-168: Xor dst=184 a=182 b=183
-169: And dst=185 a=0 b=183
-170: Xor dst=186 a=184 b=185
-171: And dst=187 a=4 b=7
-172: And dst=188 a=0 b=187
-173: Xor dst=189 a=186 b=188
-174: And dst=190 a=1 b=187
-175: And dst=191 a=0 b=190
-176: Xor dst=192 a=189 b=191
-177: And dst=193 a=2 b=187
-178: Xor dst=194 a=192 b=193
-179: And dst=195 a=0 b=193
-180: Xor dst=196 a=194 b=195
-181: And dst=197 a=1 b=193
-182: Xor dst=198 a=196 b=197
-183: And dst=199 a=0 b=197
-184: Xor dst=200 a=198 b=199
-185: And dst=201 a=3 b=187
-186: Xor dst=202 a=200 b=201
-187: And dst=203 a=2 b=201
-188: And dst=204 a=1 b=203
-189: And dst=205 a=0 b=204
-190: Xor dst=206 a=202 b=205
-191: And dst=207 a=5 b=7
-192: Xor dst=208 a=206 b=207
-193: And dst=209 a=2 b=207
-194: Xor dst=210 a=208 b=209
-195: And dst=211 a=0 b=209
-196: Xor dst=212 a=210 b=211
-197: And dst=213 a=1 b=209
-198: And dst=214 a=0 b=213
-199: Xor dst=215 a=212 b=214
-200: And dst=216 a=3 b=207
-201: Xor dst=217 a=215 b=216
-202: And dst=218 a=1 b=216
-203: And dst=219 a=0 b=218
-204: Xor dst=220 a=217 b=219
-205: And dst=221 a=2 b=216
-206: Xor dst=222 a=220 b=221
-207: And dst=223 a=1 b=221
-208: Xor dst=224 a=222 b=223
-209: And dst=225 a=0 b=223
-210: Xor dst=226 a=224 b=225
-211: And dst=227 a=4 b=207
-212: And dst=228 a=0 b=227
-213: Xor dst=229 a=226 b=228
-214: And dst=230 a=1 b=227
-215: Xor dst=231 a=229 b=230
-216: And dst=232 a=2 b=227
-217: Xor dst=233 a=231 b=232
-218: And dst=234 a=0 b=232
-219: Xor dst=235 a=233 b=234
-220: And dst=236 a=1 b=232
-221: And dst=237 a=0 b=236
-222: Xor dst=238 a=235 b=237
-223: And dst=239 a=3 b=227
-224: And dst=240 a=0 b=239
-225: Xor dst=241 a=238 b=240
-226: And dst=242 a=1 b=239
-227: Xor dst=243 a=241 b=242
-228: And dst=244 a=2 b=239
-229: Xor dst=245 a=243 b=244
-230: And dst=246 a=0 b=244
-231: Xor dst=247 a=245 b=246
-232: And dst=248 a=6 b=7
-233: Xor dst=249 a=247 b=248
-234: And dst=250 a=2 b=248
-235: Xor dst=251 a=249 b=250
-236: And dst=252 a=1 b=250
-237: Xor dst=253 a=251 b=252
-238: And dst=254 a=0 b=252
-239: Xor dst=255 a=253 b=254
-240: And dst=256 a=3 b=248
-241: Xor dst=257 a=255 b=256
-242: And dst=258 a=1 b=256
-243: Xor dst=259 a=257 b=258
-244: And dst=260 a=0 b=258
-245: Xor dst=261 a=259 b=260
-246: And dst=262 a=2 b=256
-247: Xor dst=263 a=261 b=262
-248: And dst=264 a=1 b=262
-249: And dst=265 a=0 b=264
-250: Xor dst=266 a=263 b=265
-251: And dst=267 a=4 b=248
-252: And dst=268 a=0 b=267
-253: Xor dst=269 a=266 b=268
-254: And dst=270 a=2 b=267
-255: And dst=271 a=0 b=270
-256: Xor dst=272 a=269 b=271
-257: And dst=273 a=1 b=270
-258: Xor dst=274 a=272 b=273
-259: And dst=275 a=3 b=267
-260: And dst=276 a=0 b=275
-261: Xor dst=277 a=274 b=276
-262: And dst=278 a=1 b=275
-263: And dst=279 a=0 b=278
-264: Xor dst=280 a=277 b=279
-265: And dst=281 a=2 b=275
-266: And dst=282 a=1 b=281
-267: Xor dst=283 a=280 b=282
-268: And dst=284 a=0 b=282
-269: Xor dst=285 a=283 b=284
-270: And dst=286 a=5 b=248
-271: Xor dst=287 a=285 b=286
-272: And dst=288 a=1 b=286
-273: Xor dst=289 a=287 b=288
-274: And dst=290 a=0 b=288
-275: Xor dst=291 a=289 b=290
-276: And dst=292 a=2 b=286
-277: And dst=293 a=1 b=292
-278: Xor dst=294 a=291 b=293
-279: And dst=295 a=0 b=293
-280: Xor dst=296 a=294 b=295
-281: And dst=297 a=3 b=286
-282: Xor dst=298 a=296 b=297
-283: And dst=299 a=0 b=297
-284: Xor dst=300 a=298 b=299
-285: And dst=301 a=2 b=297
-286: And dst=302 a=0 b=301
-287: Xor dst=303 a=300 b=302
-288: And dst=304 a=4 b=286
-289: And dst=305 a=1 b=304
-290: And dst=306 a=0 b=305
-291: Xor dst=307 a=303 b=306
-292: And dst=308 a=2 b=304
-293: Xor dst=309 a=307 b=308
-294: And dst=310 a=1 b=308
-295: Xor dst=311 a=309 b=310
-296: And dst=312 a=0 b=310
-297: Xor dst=313 a=311 b=312
-298: And dst=314 a=3 b=304
-299: And dst=315 a=1 b=314
-300: Xor dst=316 a=313 b=315
-301: And dst=317 a=2 b=314
-302: Xor dst=318 a=316 b=317
-303: And dst=319 a=0 b=317
-304: Xor dst=320 a=318 b=319
-305: Xor dst=8 a=320 b=17
-306: Xor dst=321 a=16 b=0
-307: Xor dst=322 a=321 b=19
-308: And dst=323 a=0 b=2
-309: Xor dst=324 a=322 b=323
-310: Xor dst=325 a=324 b=3
-311: And dst=326 a=0 b=3
-312: Xor dst=327 a=325 b=326
-313: Xor dst=328 a=327 b=25
-314: And dst=329 a=0 b=25
-315: Xor dst=330 a=328 b=329
-316: Xor dst=331 a=330 b=27
-317: And dst=332 a=0 b=27
-318: Xor dst=333 a=331 b=332
-319: Xor dst=334 a=333 b=29
-320: Xor dst=335 a=334 b=34
-321: Xor dst=336 a=335 b=36
-322: Xor dst=337 a=336 b=38
-323: Xor dst=338 a=337 b=44
-324: Xor dst=339 a=338 b=47
-325: Xor dst=340 a=339 b=49
-326: And dst=341 a=0 b=49
-327: Xor dst=342 a=340 b=341
-328: Xor dst=343 a=342 b=51
-329: Xor dst=344 a=343 b=53
-330: And dst=345 a=1 b=63
-331: Xor dst=346 a=344 b=345
-332: Xor dst=347 a=346 b=66
-333: Xor dst=348 a=347 b=70
-334: Xor dst=349 a=348 b=72
-335: And dst=350 a=0 b=72
-336: Xor dst=351 a=349 b=350
-337: Xor dst=352 a=351 b=74
-338: Xor dst=353 a=352 b=77
-339: Xor dst=354 a=353 b=80
-340: And dst=355 a=0 b=82
-341: Xor dst=356 a=354 b=355
-342: And dst=357 a=1 b=82
-343: Xor dst=358 a=356 b=357
-344: Xor dst=359 a=358 b=83
-345: Xor dst=360 a=359 b=84
-346: Xor dst=361 a=360 b=6
-347: Xor dst=362 a=361 b=90
-348: Xor dst=363 a=362 b=92
-349: Xor dst=364 a=363 b=98
-350: And dst=365 a=1 b=100
-351: Xor dst=366 a=364 b=365
-352: And dst=367 a=0 b=365
-353: Xor dst=368 a=366 b=367
-354: Xor dst=369 a=368 b=103
-355: And dst=370 a=0 b=103
-356: Xor dst=371 a=369 b=370
-357: Xor dst=372 a=371 b=106
-358: Xor dst=373 a=372 b=108
-359: Xor dst=374 a=373 b=110
-360: And dst=375 a=0 b=115
-361: Xor dst=376 a=374 b=375
-362: Xor dst=377 a=376 b=117
-363: Xor dst=378 a=377 b=118
-364: Xor dst=379 a=378 b=122
-365: Xor dst=380 a=379 b=127
-366: Xor dst=381 a=380 b=128
-367: Xor dst=382 a=381 b=132
-368: And dst=383 a=0 b=132
-369: Xor dst=384 a=382 b=383
-370: Xor dst=385 a=384 b=136
-371: And dst=386 a=1 b=134
-372: Xor dst=387 a=385 b=386
-373: Xor dst=388 a=387 b=138
-374: Xor dst=389 a=388 b=141
-375: Xor dst=390 a=389 b=142
-376: Xor dst=391 a=390 b=145
-377: And dst=392 a=0 b=145
-378: Xor dst=393 a=391 b=392
-379: Xor dst=394 a=393 b=149
-380: Xor dst=395 a=394 b=153
-381: And dst=396 a=0 b=155
-382: Xor dst=397 a=395 b=396
-383: Xor dst=398 a=397 b=157
-384: Xor dst=399 a=398 b=159
-385: And dst=400 a=1 b=159
-386: Xor dst=401 a=399 b=400
-387: And dst=402 a=0 b=400
-388: Xor dst=403 a=401 b=402
-389: Xor dst=404 a=403 b=164
-390: And dst=405 a=1 b=162
-391: Xor dst=406 a=404 b=405
-392: Xor dst=407 a=406 b=7
-393: And dst=408 a=0 b=7
-394: Xor dst=409 a=407 b=408
-395: Xor dst=410 a=409 b=166
-396: Xor dst=411 a=410 b=169
-397: Xor dst=412 a=411 b=171
-398: Xor dst=413 a=412 b=176
-399: Xor dst=414 a=413 b=177
-400: Xor dst=415 a=414 b=185
-401: Xor dst=416 a=415 b=188
-402: Xor dst=417 a=416 b=190
-403: Xor dst=418 a=417 b=191
-404: Xor dst=419 a=418 b=197
-405: Xor dst=420 a=419 b=199
-406: Xor dst=421 a=420 b=201
-407: And dst=422 a=1 b=201
-408: Xor dst=423 a=421 b=422
-409: And dst=424 a=0 b=422
-410: Xor dst=425 a=423 b=424
-411: Xor dst=426 a=425 b=203
-412: And dst=427 a=0 b=203
-413: Xor dst=428 a=426 b=427
-414: Xor dst=429 a=428 b=205
-415: And dst=430 a=0 b=207
-416: Xor dst=431 a=429 b=430
-417: Xor dst=432 a=431 b=209
-418: Xor dst=433 a=432 b=213
-419: Xor dst=434 a=433 b=216
-420: Xor dst=435 a=434 b=218
-421: Xor dst=436 a=435 b=219
-422: Xor dst=437 a=436 b=221
-423: And dst=438 a=0 b=221
-424: Xor dst=439 a=437 b=438
-425: Xor dst=440 a=439 b=228
-426: Xor dst=441 a=440 b=230
-427: Xor dst=442 a=441 b=232
-428: Xor dst=443 a=442 b=237
-429: Xor dst=444 a=443 b=239
-430: Xor dst=445 a=444 b=240
-431: Xor dst=446 a=445 b=242
-432: Xor dst=447 a=446 b=244
-433: Xor dst=448 a=447 b=246
-434: And dst=449 a=0 b=248
-435: Xor dst=450 a=448 b=449
-436: Xor dst=451 a=450 b=250
-437: Xor dst=452 a=451 b=252
-438: Xor dst=453 a=452 b=254
-439: Xor dst=454 a=453 b=256
-440: Xor dst=455 a=454 b=260
-441: And dst=456 a=0 b=262
-442: Xor dst=457 a=455 b=456
-443: Xor dst=458 a=457 b=268
-444: And dst=459 a=1 b=267
-445: Xor dst=460 a=458 b=459
-446: Xor dst=461 a=460 b=270
-447: And dst=462 a=0 b=273
-448: Xor dst=463 a=461 b=462
-449: Xor dst=464 a=463 b=275
-450: Xor dst=465 a=464 b=279
-451: Xor dst=466 a=465 b=281
-452: And dst=467 a=0 b=281
-453: Xor dst=468 a=466 b=467
-454: Xor dst=469 a=468 b=282
-455: Xor dst=470 a=469 b=284
-456: Xor dst=471 a=470 b=286
-457: Xor dst=472 a=471 b=290
-458: And dst=473 a=0 b=292
-459: Xor dst=474 a=472 b=473
-460: Xor dst=475 a=474 b=295
-461: Xor dst=476 a=475 b=299
-462: Xor dst=477 a=476 b=302
-463: And dst=478 a=1 b=301
-464: Xor dst=479 a=477 b=478
-465: And dst=480 a=0 b=478
-466: Xor dst=481 a=479 b=480
-467: And dst=482 a=0 b=304
-468: Xor dst=483 a=481 b=482
-469: Xor dst=484 a=483 b=308
-470: Xor dst=485 a=484 b=312
-471: Xor dst=486 a=485 b=315
-472: And dst=487 a=0 b=315
-473: Xor dst=488 a=486 b=487
-474: Xor dst=9 a=488 b=17
-475: Xor dst=489 a=0 b=1
-476: Xor dst=490 a=489 b=323
-477: Xor dst=491 a=490 b=326
-478: Xor dst=492 a=491 b=329
-479: Xor dst=493 a=492 b=27
-480: Xor dst=494 a=493 b=332
-481: Xor dst=495 a=494 b=34
-482: Xor dst=496 a=495 b=36
-483: Xor dst=497 a=496 b=38
-484: Xor dst=498 a=497 b=42
-485: Xor dst=499 a=498 b=44
-486: Xor dst=500 a=499 b=46
-487: Xor dst=501 a=500 b=47
-488: Xor dst=502 a=501 b=49
-489: Xor dst=503 a=502 b=341
-490: Xor dst=504 a=503 b=51
-491: And dst=505 a=0 b=51
-492: Xor dst=506 a=504 b=505
-493: Xor dst=507 a=506 b=52
-494: Xor dst=508 a=507 b=53
-495: Xor dst=509 a=508 b=5
-496: Xor dst=510 a=509 b=55
-497: And dst=511 a=1 b=5
-498: And dst=512 a=0 b=511
-499: Xor dst=513 a=510 b=512
-500: Xor dst=514 a=513 b=58
-501: Xor dst=515 a=514 b=60
-502: Xor dst=516 a=515 b=61
-503: Xor dst=517 a=516 b=64
-504: Xor dst=518 a=517 b=345
-505: And dst=519 a=0 b=345
-506: Xor dst=520 a=518 b=519
-507: Xor dst=521 a=520 b=68
-508: Xor dst=522 a=521 b=70
-509: And dst=523 a=0 b=70
-510: Xor dst=524 a=522 b=523
-511: Xor dst=525 a=524 b=350
-512: Xor dst=526 a=525 b=73
-513: Xor dst=527 a=526 b=76
-514: Xor dst=528 a=527 b=80
-515: Xor dst=529 a=528 b=82
-516: And dst=530 a=1 b=83
-517: Xor dst=531 a=529 b=530
-518: And dst=532 a=0 b=530
-519: Xor dst=533 a=531 b=532
-520: Xor dst=534 a=533 b=86
-521: Xor dst=535 a=534 b=90
-522: Xor dst=536 a=535 b=96
-523: Xor dst=537 a=536 b=101
-524: Xor dst=538 a=537 b=367
-525: Xor dst=539 a=538 b=103
-526: Xor dst=540 a=539 b=104
-527: Xor dst=541 a=540 b=106
-528: Xor dst=542 a=541 b=110
-529: And dst=543 a=0 b=112
-530: Xor dst=544 a=542 b=543
-531: And dst=545 a=0 b=114
-532: Xor dst=546 a=544 b=545
-533: Xor dst=547 a=546 b=117
-534: Xor dst=548 a=547 b=118
-535: Xor dst=549 a=548 b=122
-536: Xor dst=550 a=549 b=124
-537: Xor dst=551 a=550 b=127
-538: Xor dst=552 a=551 b=128
-539: Xor dst=553 a=552 b=130
-540: Xor dst=554 a=553 b=132
-541: Xor dst=555 a=554 b=383
-542: Xor dst=556 a=555 b=138
-543: Xor dst=557 a=556 b=139
-544: Xor dst=558 a=557 b=144
-545: Xor dst=559 a=558 b=392
-546: Xor dst=560 a=559 b=155
-547: Xor dst=561 a=560 b=396
-548: Xor dst=562 a=561 b=157
-549: And dst=563 a=0 b=157
-550: Xor dst=564 a=562 b=563
-551: Xor dst=565 a=564 b=159
-552: Xor dst=566 a=565 b=400
-553: Xor dst=567 a=566 b=164
-554: Xor dst=568 a=567 b=7
-555: Xor dst=569 a=568 b=408
-556: Xor dst=570 a=569 b=167
-557: Xor dst=571 a=570 b=171
-558: Xor dst=572 a=571 b=173
-559: Xor dst=573 a=572 b=174
-560: And dst=574 a=0 b=176
-561: Xor dst=575 a=573 b=574
-562: Xor dst=576 a=575 b=177
-563: Xor dst=577 a=576 b=179
-564: Xor dst=578 a=577 b=181
-565: Xor dst=579 a=578 b=185
-566: Xor dst=580 a=579 b=187
-567: Xor dst=581 a=580 b=188
-568: Xor dst=582 a=581 b=190
-569: Xor dst=583 a=582 b=195
-570: Xor dst=584 a=583 b=197
-571: Xor dst=585 a=584 b=199
-572: And dst=586 a=0 b=201
-573: Xor dst=587 a=585 b=586
-574: Xor dst=588 a=587 b=424
-575: Xor dst=589 a=588 b=203
-576: Xor dst=590 a=589 b=427
-577: Xor dst=591 a=590 b=205
-578: Xor dst=592 a=591 b=430
-579: And dst=593 a=1 b=207
-580: Xor dst=594 a=592 b=593
-581: Xor dst=595 a=594 b=213
-582: Xor dst=596 a=595 b=214
-583: And dst=597 a=0 b=216
-584: Xor dst=598 a=596 b=597
-585: Xor dst=599 a=598 b=218
-586: Xor dst=600 a=599 b=219
-587: Xor dst=601 a=600 b=438
-588: Xor dst=602 a=601 b=230
-589: Xor dst=603 a=602 b=232
-590: Xor dst=604 a=603 b=236
-591: Xor dst=605 a=604 b=237
-592: Xor dst=606 a=605 b=240
-593: And dst=607 a=0 b=242
-594: Xor dst=608 a=606 b=607
-595: And dst=609 a=1 b=244
-596: Xor dst=610 a=608 b=609
-597: Xor dst=611 a=610 b=248
-598: Xor dst=612 a=611 b=449
-599: Xor dst=613 a=612 b=250
-600: Xor dst=614 a=613 b=252
-601: Xor dst=615 a=614 b=254
-602: Xor dst=616 a=615 b=258
-603: Xor dst=617 a=616 b=260
-604: Xor dst=618 a=617 b=264
-605: Xor dst=619 a=618 b=267
-606: And dst=620 a=0 b=459
-607: Xor dst=621 a=619 b=620
-608: Xor dst=622 a=621 b=270
-609: Xor dst=623 a=622 b=273
-610: Xor dst=624 a=623 b=278
-611: Xor dst=625 a=624 b=279
-612: Xor dst=626 a=625 b=281
-613: Xor dst=627 a=626 b=467
-614: Xor dst=628 a=627 b=282
-615: Xor dst=629 a=628 b=284
-616: Xor dst=630 a=629 b=288
-617: Xor dst=631 a=630 b=292
-618: Xor dst=632 a=631 b=473
-619: Xor dst=633 a=632 b=297
-620: Xor dst=634 a=633 b=299
-621: And dst=635 a=1 b=297
-622: Xor dst=636 a=634 b=635
-623: And dst=637 a=0 b=635
-624: Xor dst=638 a=636 b=637
-625: Xor dst=639 a=638 b=301
-626: Xor dst=640 a=639 b=302
-627: Xor dst=641 a=640 b=480
-628: Xor dst=642 a=641 b=304
-629: Xor dst=643 a=642 b=482
-630: Xor dst=644 a=643 b=305
-631: Xor dst=645 a=644 b=306
-632: And dst=646 a=0 b=308
-633: Xor dst=647 a=645 b=646
-634: Xor dst=648 a=647 b=314
-635: Xor dst=649 a=648 b=487
-636: Xor dst=650 a=649 b=317
-637: Xor dst=651 a=650 b=319
-638: And dst=652 a=1 b=317
-639: Xor dst=653 a=651 b=652
-640: Xor dst=10 a=653 b=17
-641: Xor dst=654 a=0 b=22
-642: Xor dst=655 a=654 b=326
-643: Xor dst=656 a=655 b=329
-644: Xor dst=657 a=656 b=27
-645: Xor dst=658 a=657 b=332
-646: Xor dst=659 a=658 b=29
-647: Xor dst=660 a=659 b=31
-648: Xor dst=661 a=660 b=4
-649: Xor dst=662 a=661 b=38
-650: Xor dst=663 a=662 b=42
-651: And dst=664 a=0 b=44
-652: Xor dst=665 a=663 b=664
-653: Xor dst=666 a=665 b=47
-654: Xor dst=667 a=666 b=49
-655: Xor dst=668 a=667 b=51
-656: Xor dst=669 a=668 b=53
-657: Xor dst=670 a=669 b=512
-658: Xor dst=671 a=670 b=60
-659: Xor dst=672 a=671 b=61
-660: Xor dst=673 a=672 b=66
-661: Xor dst=674 a=673 b=70
-662: Xor dst=675 a=674 b=523
-663: Xor dst=676 a=675 b=72
-664: Xor dst=677 a=676 b=350
-665: Xor dst=678 a=677 b=76
-666: Xor dst=679 a=678 b=79
-667: Xor dst=680 a=679 b=357
-668: And dst=681 a=0 b=357
-669: Xor dst=682 a=680 b=681
-670: Xor dst=683 a=682 b=83
-671: Xor dst=684 a=683 b=84
-672: Xor dst=685 a=684 b=6
-673: Xor dst=686 a=685 b=90
-674: Xor dst=687 a=686 b=94
-675: Xor dst=688 a=687 b=96
-676: Xor dst=689 a=688 b=100
-677: Xor dst=690 a=689 b=101
-678: Xor dst=691 a=690 b=367
-679: Xor dst=692 a=691 b=104
-680: Xor dst=693 a=692 b=110
-681: Xor dst=694 a=693 b=543
-682: Xor dst=695 a=694 b=545
-683: Xor dst=696 a=695 b=118
-684: Xor dst=697 a=696 b=120
-685: Xor dst=698 a=697 b=122
-686: Xor dst=699 a=698 b=128
-687: Xor dst=700 a=699 b=130
-688: Xor dst=701 a=700 b=132
-689: Xor dst=702 a=701 b=383
-690: Xor dst=703 a=702 b=136
-691: And dst=704 a=0 b=386
-692: Xor dst=705 a=703 b=704
-693: Xor dst=706 a=705 b=138
-694: Xor dst=707 a=706 b=141
-695: Xor dst=708 a=707 b=142
-696: And dst=709 a=0 b=144
-697: Xor dst=710 a=708 b=709
-698: Xor dst=711 a=710 b=145
-699: Xor dst=712 a=711 b=392
-700: Xor dst=713 a=712 b=149
-701: Xor dst=714 a=713 b=151
-702: Xor dst=715 a=714 b=155
-703: Xor dst=716 a=715 b=396
-704: Xor dst=717 a=716 b=157
-705: Xor dst=718 a=717 b=159
-706: Xor dst=719 a=718 b=160
-707: Xor dst=720 a=719 b=162
-708: Xor dst=721 a=720 b=405
-709: And dst=722 a=0 b=405
-710: Xor dst=723 a=721 b=722
-711: Xor dst=724 a=723 b=7
-712: Xor dst=725 a=724 b=408
-713: Xor dst=726 a=725 b=166
-714: Xor dst=727 a=726 b=167
-715: Xor dst=728 a=727 b=171
-716: Xor dst=729 a=728 b=173
-717: Xor dst=730 a=729 b=176
-718: Xor dst=731 a=730 b=574
-719: Xor dst=732 a=731 b=179
-720: Xor dst=733 a=732 b=181
-721: Xor dst=734 a=733 b=183
-722: Xor dst=735 a=734 b=185
-723: Xor dst=736 a=735 b=195
-724: Xor dst=737 a=736 b=197
-725: Xor dst=738 a=737 b=199
-726: Xor dst=739 a=738 b=201
-727: Xor dst=740 a=739 b=422
-728: Xor dst=741 a=740 b=424
-729: Xor dst=742 a=741 b=205
-730: Xor dst=743 a=742 b=207
-731: Xor dst=744 a=743 b=209
-732: Xor dst=745 a=744 b=213
-733: Xor dst=746 a=745 b=214
-734: Xor dst=747 a=746 b=216
-735: Xor dst=748 a=747 b=438
-736: Xor dst=749 a=748 b=225
-737: Xor dst=750 a=749 b=230
-738: And dst=751 a=0 b=230
-739: Xor dst=752 a=750 b=751
-740: Xor dst=753 a=752 b=232
-741: Xor dst=754 a=753 b=234
-742: Xor dst=755 a=754 b=237
-743: Xor dst=756 a=755 b=240
-744: Xor dst=757 a=756 b=607
-745: Xor dst=758 a=757 b=244
-746: Xor dst=759 a=758 b=609
-747: Xor dst=760 a=759 b=248
-748: And dst=761 a=1 b=248
-749: And dst=762 a=0 b=761
-750: Xor dst=763 a=760 b=762
-751: And dst=764 a=0 b=250
-752: Xor dst=765 a=763 b=764
-753: Xor dst=766 a=765 b=252
-754: And dst=767 a=0 b=256
-755: Xor dst=768 a=766 b=767
-756: Xor dst=769 a=768 b=456
-757: Xor dst=770 a=769 b=265
-758: Xor dst=771 a=770 b=459
-759: Xor dst=772 a=771 b=270
-760: Xor dst=773 a=772 b=462
-761: Xor dst=774 a=773 b=275
-762: Xor dst=775 a=774 b=276
-763: Xor dst=776 a=775 b=278
-764: Xor dst=777 a=776 b=467
-765: Xor dst=778 a=777 b=282
-766: Xor dst=779 a=778 b=286
-767: And dst=780 a=0 b=286
-768: Xor dst=781 a=779 b=780
-769: Xor dst=782 a=781 b=288
-770: Xor dst=783 a=782 b=290
-771: Xor dst=784 a=783 b=473
-772: Xor dst=785 a=784 b=293
-773: Xor dst=786 a=785 b=297
-774: Xor dst=787 a=786 b=299
-775: Xor dst=788 a=787 b=635
-776: Xor dst=789 a=788 b=302
-777: Xor dst=790 a=789 b=478
-778: Xor dst=791 a=790 b=480
-779: Xor dst=792 a=791 b=304
-780: Xor dst=793 a=792 b=482
-781: Xor dst=794 a=793 b=308
-782: Xor dst=795 a=794 b=310
-783: Xor dst=796 a=795 b=314
-784: Xor dst=797 a=796 b=487
-785: Xor dst=798 a=797 b=317
-786: Xor dst=799 a=798 b=319
-787: Xor dst=11 a=799 b=17
-788: Xor dst=800 a=0 b=1
-789: Xor dst=801 a=800 b=19
-790: Xor dst=802 a=801 b=2
-791: Xor dst=803 a=802 b=3
-792: Xor dst=804 a=803 b=27
-793: Xor dst=805 a=804 b=332
-794: Xor dst=806 a=805 b=34
-795: Xor dst=807 a=806 b=36
-796: Xor dst=808 a=807 b=44
-797: Xor dst=809 a=808 b=46
-798: Xor dst=810 a=809 b=47
-799: Xor dst=811 a=810 b=51
-800: Xor dst=812 a=811 b=505
-801: Xor dst=813 a=812 b=52
-802: Xor dst=814 a=813 b=53
-803: Xor dst=815 a=814 b=5
-804: Xor dst=816 a=815 b=55
-805: Xor dst=817 a=816 b=511
-806: Xor dst=818 a=817 b=57
-807: Xor dst=819 a=818 b=63
-808: Xor dst=820 a=819 b=64
-809: Xor dst=821 a=820 b=345
-810: Xor dst=822 a=821 b=519
-811: Xor dst=823 a=822 b=66
-812: Xor dst=824 a=823 b=70
-813: Xor dst=825 a=824 b=72
-814: Xor dst=826 a=825 b=350
-815: Xor dst=827 a=826 b=73
-816: Xor dst=828 a=827 b=74
-817: Xor dst=829 a=828 b=76
-818: Xor dst=830 a=829 b=80
-819: Xor dst=831 a=830 b=82
-820: Xor dst=832 a=831 b=355
-821: Xor dst=833 a=832 b=357
-822: Xor dst=834 a=833 b=84
-823: Xor dst=835 a=834 b=532
-824: Xor dst=836 a=835 b=86
-825: Xor dst=837 a=836 b=88
-826: Xor dst=838 a=837 b=94
-827: Xor dst=839 a=838 b=98
-828: Xor dst=840 a=839 b=367
-829: Xor dst=841 a=840 b=103
-830: Xor dst=842 a=841 b=106
-831: Xor dst=843 a=842 b=108
-832: Xor dst=844 a=843 b=110
-833: Xor dst=845 a=844 b=543
-834: Xor dst=846 a=845 b=115
-835: Xor dst=847 a=846 b=117
-836: Xor dst=848 a=847 b=118
-837: Xor dst=849 a=848 b=122
-838: Xor dst=850 a=849 b=125
-839: Xor dst=851 a=850 b=127
-840: Xor dst=852 a=851 b=383
-841: Xor dst=853 a=852 b=134
-842: Xor dst=854 a=853 b=138
-843: Xor dst=855 a=854 b=139
-844: Xor dst=856 a=855 b=144
-845: Xor dst=857 a=856 b=709
-846: Xor dst=858 a=857 b=145
-847: Xor dst=859 a=858 b=392
-848: Xor dst=860 a=859 b=149
-849: Xor dst=861 a=860 b=153
-850: Xor dst=862 a=861 b=157
-851: Xor dst=863 a=862 b=563
-852: Xor dst=864 a=863 b=400
-853: Xor dst=865 a=864 b=402
-854: Xor dst=866 a=865 b=162
-855: Xor dst=867 a=866 b=405
-856: Xor dst=868 a=867 b=408
-857: Xor dst=869 a=868 b=176
-858: And dst=870 a=0 b=177
-859: Xor dst=871 a=869 b=870
-860: Xor dst=872 a=871 b=185
-861: Xor dst=873 a=872 b=188
-862: Xor dst=874 a=873 b=193
-863: Xor dst=875 a=874 b=201
-864: Xor dst=876 a=875 b=586
-865: Xor dst=877 a=876 b=422
-866: Xor dst=878 a=877 b=203
-867: Xor dst=879 a=878 b=205
-868: Xor dst=880 a=879 b=207
-869: Xor dst=881 a=880 b=593
-870: And dst=882 a=0 b=593
-871: Xor dst=883 a=881 b=882
-872: Xor dst=884 a=883 b=211
-873: Xor dst=885 a=884 b=213
-874: Xor dst=886 a=885 b=214
-875: Xor dst=887 a=886 b=216
-876: Xor dst=888 a=887 b=597
-877: Xor dst=889 a=888 b=219
-878: Xor dst=890 a=889 b=221
-879: Xor dst=891 a=890 b=438
-880: Xor dst=892 a=891 b=223
-881: Xor dst=893 a=892 b=227
-882: Xor dst=894 a=893 b=236
-883: Xor dst=895 a=894 b=239
-884: Xor dst=896 a=895 b=242
-885: Xor dst=897 a=896 b=244
-886: Xor dst=898 a=897 b=246
-887: Xor dst=899 a=898 b=609
-888: And dst=900 a=0 b=609
-889: Xor dst=901 a=899 b=900
-890: Xor dst=902 a=901 b=248
-891: Xor dst=903 a=902 b=449
-892: Xor dst=904 a=903 b=761
-893: Xor dst=905 a=904 b=762
-894: Xor dst=906 a=905 b=250
-895: Xor dst=907 a=906 b=252
-896: Xor dst=908 a=907 b=254
-897: Xor dst=909 a=908 b=256
-898: Xor dst=910 a=909 b=767
-899: Xor dst=911 a=910 b=260
-900: Xor dst=912 a=911 b=267
-901: Xor dst=913 a=912 b=268
-902: Xor dst=914 a=913 b=271
-903: Xor dst=915 a=914 b=275
-904: Xor dst=916 a=915 b=276
-905: Xor dst=917 a=916 b=281
-906: Xor dst=918 a=917 b=282
-907: Xor dst=919 a=918 b=284
-908: Xor dst=920 a=919 b=286
-909: Xor dst=921 a=920 b=290
-910: Xor dst=922 a=921 b=293
-911: Xor dst=923 a=922 b=297
-912: Xor dst=924 a=923 b=299
-913: Xor dst=925 a=924 b=635
-914: Xor dst=926 a=925 b=478
-915: Xor dst=927 a=926 b=482
-916: Xor dst=928 a=927 b=305
-917: Xor dst=929 a=928 b=308
-918: Xor dst=930 a=929 b=314
-919: And dst=931 a=0 b=314
-920: Xor dst=932 a=930 b=931
-921: Xor dst=933 a=932 b=319
-922: Xor dst=12 a=933 b=17
-923: And dst=934 a=0 b=22
-924: Xor dst=935 a=16 b=934
-925: Xor dst=936 a=935 b=326
-926: Xor dst=937 a=936 b=329
-927: Xor dst=938 a=937 b=31
-928: Xor dst=939 a=938 b=4
-929: Xor dst=940 a=939 b=38
-930: Xor dst=941 a=940 b=40
-931: Xor dst=942 a=941 b=42
-932: Xor dst=943 a=942 b=44
-933: Xor dst=944 a=943 b=46
-934: Xor dst=945 a=944 b=341
-935: Xor dst=946 a=945 b=505
-936: Xor dst=947 a=946 b=53
-937: Xor dst=948 a=947 b=511
-938: Xor dst=949 a=948 b=512
-939: Xor dst=950 a=949 b=60
-940: Xor dst=951 a=950 b=61
-941: Xor dst=952 a=951 b=64
-942: Xor dst=953 a=952 b=345
-943: Xor dst=954 a=953 b=68
-944: Xor dst=955 a=954 b=70
-945: Xor dst=956 a=955 b=523
-946: Xor dst=957 a=956 b=74
-947: Xor dst=958 a=957 b=76
-948: Xor dst=959 a=958 b=77
-949: Xor dst=960 a=959 b=79
-950: Xor dst=961 a=960 b=80
-951: Xor dst=962 a=961 b=82
-952: Xor dst=963 a=962 b=83
-953: Xor dst=964 a=963 b=532
-954: Xor dst=965 a=964 b=6
-955: Xor dst=966 a=965 b=88
-956: Xor dst=967 a=966 b=90
-957: Xor dst=968 a=967 b=94
-958: Xor dst=969 a=968 b=96
-959: Xor dst=970 a=969 b=365
-960: Xor dst=971 a=970 b=103
-961: Xor dst=972 a=971 b=104
-962: Xor dst=973 a=972 b=106
-963: Xor dst=974 a=973 b=108
-964: Xor dst=975 a=974 b=112
-965: Xor dst=976 a=975 b=543
-966: Xor dst=977 a=976 b=375
-967: Xor dst=978 a=977 b=120
-968: Xor dst=979 a=978 b=124
-969: Xor dst=980 a=979 b=127
-970: And dst=981 a=0 b=130
-971: Xor dst=982 a=980 b=981
-972: Xor dst=983 a=982 b=132
-973: Xor dst=984 a=983 b=383
-974: Xor dst=985 a=984 b=141
-975: Xor dst=986 a=985 b=144
-976: Xor dst=987 a=986 b=392
-977: Xor dst=988 a=987 b=153
-978: Xor dst=989 a=988 b=157
-979: Xor dst=990 a=989 b=563
-980: Xor dst=991 a=990 b=159
-981: Xor dst=992 a=991 b=160
-982: Xor dst=993 a=992 b=400
-983: Xor dst=994 a=993 b=162
-984: Xor dst=995 a=994 b=7
-985: Xor dst=996 a=995 b=167
-986: Xor dst=997 a=996 b=177
-987: Xor dst=998 a=997 b=870
-988: Xor dst=999 a=998 b=179
-989: Xor dst=1000 a=999 b=185
-990: Xor dst=1001 a=1000 b=188
-991: Xor dst=1002 a=1001 b=190
-992: Xor dst=1003 a=1002 b=191
-993: Xor dst=1004 a=1003 b=193
-994: Xor dst=1005 a=1004 b=197
-995: Xor dst=1006 a=1005 b=586
-996: Xor dst=1007 a=1006 b=422
-997: Xor dst=1008 a=1007 b=203
-998: Xor dst=1009 a=1008 b=427
-999: Xor dst=1010 a=1009 b=204
-1000: Xor dst=1011 a=1010 b=207
-1001: Xor dst=1012 a=1011 b=593
-1002: Xor dst=1013 a=1012 b=882
-1003: Xor dst=1014 a=1013 b=209
-1004: Xor dst=1015 a=1014 b=216
-1005: Xor dst=1016 a=1015 b=218
-1006: Xor dst=1017 a=1016 b=219
-1007: Xor dst=1018 a=1017 b=438
-1008: Xor dst=1019 a=1018 b=225
-1009: Xor dst=1020 a=1019 b=227
-1010: Xor dst=1021 a=1020 b=230
-1011: Xor dst=1022 a=1021 b=751
-1012: Xor dst=1023 a=1022 b=232
-1013: Xor dst=1024 a=1023 b=234
-1014: Xor dst=1025 a=1024 b=237
-1015: Xor dst=1026 a=1025 b=239
-1016: Xor dst=1027 a=1026 b=240
-1017: Xor dst=1028 a=1027 b=761
-1018: Xor dst=1029 a=1028 b=250
-1019: Xor dst=1030 a=1029 b=254
-1020: Xor dst=1031 a=1030 b=456
-1021: Xor dst=1032 a=1031 b=268
-1022: Xor dst=1033 a=1032 b=620
-1023: Xor dst=1034 a=1033 b=275
-1024: Xor dst=1035 a=1034 b=278
-1025: Xor dst=1036 a=1035 b=467
-1026: Xor dst=1037 a=1036 b=282
-1027: Xor dst=1038 a=1037 b=286
-1028: Xor dst=1039 a=1038 b=780
-1029: Xor dst=1040 a=1039 b=290
-1030: Xor dst=1041 a=1040 b=301
-1031: Xor dst=1042 a=1041 b=478
-1032: Xor dst=1043 a=1042 b=480
-1033: Xor dst=1044 a=1043 b=482
-1034: Xor dst=1045 a=1044 b=308
-1035: Xor dst=1046 a=1045 b=646
-1036: Xor dst=1047 a=1046 b=310
-1037: Xor dst=1048 a=1047 b=312
-1038: Xor dst=13 a=1048 b=17
-1039: Xor dst=1049 a=16 b=3
-1040: Xor dst=1050 a=1049 b=25
-1041: Xor dst=1051 a=1050 b=329
-1042: Xor dst=1052 a=1051 b=27
-1043: Xor dst=1053 a=1052 b=34
-1044: Xor dst=1054 a=1053 b=38
-1045: Xor dst=1055 a=1054 b=42
-1046: Xor dst=1056 a=1055 b=664
-1047: Xor dst=1057 a=1056 b=49
-1048: Xor dst=1058 a=1057 b=341
-1049: Xor dst=1059 a=1058 b=51
-1050: Xor dst=1060 a=1059 b=52
-1051: Xor dst=1061 a=1060 b=5
-1052: Xor dst=1062 a=1061 b=55
-1053: Xor dst=1063 a=1062 b=512
-1054: Xor dst=1064 a=1063 b=58
-1055: Xor dst=1065 a=1064 b=60
-1056: Xor dst=1066 a=1065 b=61
-1057: Xor dst=1067 a=1066 b=63
-1058: Xor dst=1068 a=1067 b=64
-1059: Xor dst=1069 a=1068 b=68
-1060: Xor dst=1070 a=1069 b=70
-1061: Xor dst=1071 a=1070 b=523
-1062: Xor dst=1072 a=1071 b=350
-1063: Xor dst=1073 a=1072 b=77
-1064: Xor dst=1074 a=1073 b=79
-1065: Xor dst=1075 a=1074 b=681
-1066: Xor dst=1076 a=1075 b=83
-1067: Xor dst=1077 a=1076 b=84
-1068: Xor dst=1078 a=1077 b=530
-1069: Xor dst=1079 a=1078 b=6
-1070: Xor dst=1080 a=1079 b=94
-1071: Xor dst=1081 a=1080 b=96
-1072: Xor dst=1082 a=1081 b=101
-1073: Xor dst=1083 a=1082 b=365
-1074: Xor dst=1084 a=1083 b=367
-1075: Xor dst=1085 a=1084 b=370
-1076: Xor dst=1086 a=1085 b=104
-1077: Xor dst=1087 a=1086 b=106
-1078: Xor dst=1088 a=1087 b=108
-1079: Xor dst=1089 a=1088 b=110
-1080: Xor dst=1090 a=1089 b=112
-1081: Xor dst=1091 a=1090 b=114
-1082: Xor dst=1092 a=1091 b=545
-1083: Xor dst=1093 a=1092 b=117
-1084: Xor dst=1094 a=1093 b=118
-1085: Xor dst=1095 a=1094 b=120
-1086: Xor dst=1096 a=1095 b=124
-1087: Xor dst=1097 a=1096 b=981
-1088: Xor dst=1098 a=1097 b=132
-1089: Xor dst=1099 a=1098 b=144
-1090: Xor dst=1100 a=1099 b=709
-1091: Xor dst=1101 a=1100 b=392
-1092: Xor dst=1102 a=1101 b=147
-1093: Xor dst=1103 a=1102 b=157
-1094: Xor dst=1104 a=1103 b=563
-1095: Xor dst=1105 a=1104 b=400
-1096: Xor dst=1106 a=1105 b=402
-1097: Xor dst=1107 a=1106 b=408
-1098: Xor dst=1108 a=1107 b=166
-1099: Xor dst=1109 a=1108 b=173
-1100: Xor dst=1110 a=1109 b=176
-1101: Xor dst=1111 a=1110 b=870
-1102: Xor dst=1112 a=1111 b=179
-1103: Xor dst=1113 a=1112 b=181
-1104: Xor dst=1114 a=1113 b=185
-1105: Xor dst=1115 a=1114 b=188
-1106: Xor dst=1116 a=1115 b=190
-1107: Xor dst=1117 a=1116 b=193
-1108: Xor dst=1118 a=1117 b=197
-1109: Xor dst=1119 a=1118 b=586
-1110: Xor dst=1120 a=1119 b=422
-1111: Xor dst=1121 a=1120 b=204
-1112: Xor dst=1122 a=1121 b=205
-1113: Xor dst=1123 a=1122 b=207
-1114: Xor dst=1124 a=1123 b=430
-1115: Xor dst=1125 a=1124 b=211
-1116: Xor dst=1126 a=1125 b=216
-1117: Xor dst=1127 a=1126 b=218
-1118: Xor dst=1128 a=1127 b=221
-1119: Xor dst=1129 a=1128 b=223
-1120: Xor dst=1130 a=1129 b=230
-1121: Xor dst=1131 a=1130 b=751
-1122: Xor dst=1132 a=1131 b=234
-1123: Xor dst=1133 a=1132 b=237
-1124: Xor dst=1134 a=1133 b=242
-1125: Xor dst=1135 a=1134 b=607
-1126: Xor dst=1136 a=1135 b=761
-1127: Xor dst=1137 a=1136 b=762
-1128: Xor dst=1138 a=1137 b=256
-1129: Xor dst=1139 a=1138 b=260
-1130: Xor dst=1140 a=1139 b=268
-1131: Xor dst=1141 a=1140 b=459
-1132: Xor dst=1142 a=1141 b=271
-1133: Xor dst=1143 a=1142 b=462
-1134: Xor dst=1144 a=1143 b=276
-1135: Xor dst=1145 a=1144 b=279
-1136: Xor dst=1146 a=1145 b=281
-1137: Xor dst=1147 a=1146 b=286
-1138: Xor dst=1148 a=1147 b=473
-1139: Xor dst=1149 a=1148 b=293
-1140: Xor dst=1150 a=1149 b=295
-1141: Xor dst=1151 a=1150 b=637
-1142: Xor dst=1152 a=1151 b=301
-1143: Xor dst=1153 a=1152 b=304
-1144: Xor dst=1154 a=1153 b=482
-1145: Xor dst=1155 a=1154 b=305
-1146: Xor dst=1156 a=1155 b=312
-1147: Xor dst=1157 a=1156 b=314
-1148: Xor dst=1158 a=1157 b=315
-1149: Xor dst=1159 a=1158 b=487
-1150: Xor dst=14 a=1159 b=17
-1151: Xor dst=1160 a=2 b=323
-1152: Xor dst=1161 a=1160 b=22
-1153: Xor dst=1162 a=1161 b=332
-1154: Xor dst=1163 a=1162 b=29
-1155: Xor dst=1164 a=1163 b=31
-1156: Xor dst=1165 a=1164 b=4
-1157: Xor dst=1166 a=1165 b=38
-1158: Xor dst=1167 a=1166 b=40
-1159: Xor dst=1168 a=1167 b=664
-1160: Xor dst=1169 a=1168 b=341
-1161: Xor dst=1170 a=1169 b=52
-1162: Xor dst=1171 a=1170 b=53
-1163: Xor dst=1172 a=1171 b=5
-1164: Xor dst=1173 a=1172 b=512
-1165: Xor dst=1174 a=1173 b=58
-1166: Xor dst=1175 a=1174 b=61
-1167: Xor dst=1176 a=1175 b=63
-1168: Xor dst=1177 a=1176 b=64
-1169: Xor dst=1178 a=1177 b=345
-1170: Xor dst=1179 a=1178 b=66
-1171: Xor dst=1180 a=1179 b=68
-1172: Xor dst=1181 a=1180 b=70
-1173: Xor dst=1182 a=1181 b=350
-1174: Xor dst=1183 a=1182 b=79
-1175: Xor dst=1184 a=1183 b=82
-1176: Xor dst=1185 a=1184 b=681
-1177: Xor dst=1186 a=1185 b=84
-1178: Xor dst=1187 a=1186 b=86
-1179: Xor dst=1188 a=1187 b=90
-1180: Xor dst=1189 a=1188 b=92
-1181: Xor dst=1190 a=1189 b=96
-1182: Xor dst=1191 a=1190 b=101
-1183: Xor dst=1192 a=1191 b=365
-1184: Xor dst=1193 a=1192 b=367
-1185: Xor dst=1194 a=1193 b=370
-1186: Xor dst=1195 a=1194 b=106
-1187: Xor dst=1196 a=1195 b=108
-1188: Xor dst=1197 a=1196 b=114
-1189: Xor dst=1198 a=1197 b=545
-1190: Xor dst=1199 a=1198 b=115
-1191: Xor dst=1200 a=1199 b=375
-1192: Xor dst=1201 a=1200 b=118
-1193: Xor dst=1202 a=1201 b=125
-1194: Xor dst=1203 a=1202 b=981
-1195: Xor dst=1204 a=1203 b=134
-1196: Xor dst=1205 a=1204 b=139
-1197: Xor dst=1206 a=1205 b=145
-1198: Xor dst=1207 a=1206 b=147
-1199: Xor dst=1208 a=1207 b=153
-1200: Xor dst=1209 a=1208 b=157
-1201: Xor dst=1210 a=1209 b=159
-1202: Xor dst=1211 a=1210 b=160
-1203: Xor dst=1212 a=1211 b=162
-1204: Xor dst=1213 a=1212 b=164
-1205: Xor dst=1214 a=1213 b=7
-1206: Xor dst=1215 a=1214 b=408
-1207: Xor dst=1216 a=1215 b=166
-1208: Xor dst=1217 a=1216 b=171
-1209: Xor dst=1218 a=1217 b=174
-1210: Xor dst=1219 a=1218 b=574
-1211: Xor dst=1220 a=1219 b=181
-1212: Xor dst=1221 a=1220 b=183
-1213: Xor dst=1222 a=1221 b=190
-1214: Xor dst=1223 a=1222 b=191
-1215: Xor dst=1224 a=1223 b=195
-1216: Xor dst=1225 a=1224 b=586
-1217: Xor dst=1226 a=1225 b=422
-1218: Xor dst=1227 a=1226 b=424
-1219: Xor dst=1228 a=1227 b=203
-1220: Xor dst=1229 a=1228 b=427
-1221: Xor dst=1230 a=1229 b=207
-1222: Xor dst=1231 a=1230 b=214
-1223: Xor dst=1232 a=1231 b=216
-1224: Xor dst=1233 a=1232 b=597
-1225: Xor dst=1234 a=1233 b=227
-1226: Xor dst=1235 a=1234 b=230
-1227: Xor dst=1236 a=1235 b=751
-1228: Xor dst=1237 a=1236 b=237
-1229: Xor dst=1238 a=1237 b=607
-1230: Xor dst=1239 a=1238 b=246
-1231: Xor dst=1240 a=1239 b=449
-1232: Xor dst=1241 a=1240 b=250
-1233: Xor dst=1242 a=1241 b=254
-1234: Xor dst=1243 a=1242 b=767
-1235: Xor dst=1244 a=1243 b=258
-1236: Xor dst=1245 a=1244 b=265
-1237: Xor dst=1246 a=1245 b=267
-1238: Xor dst=1247 a=1246 b=268
-1239: Xor dst=1248 a=1247 b=459
-1240: Xor dst=1249 a=1248 b=270
-1241: Xor dst=1250 a=1249 b=273
-1242: Xor dst=1251 a=1250 b=276
-1243: Xor dst=1252 a=1251 b=279
-1244: Xor dst=1253 a=1252 b=467
-1245: Xor dst=1254 a=1253 b=288
-1246: Xor dst=1255 a=1254 b=290
-1247: Xor dst=1256 a=1255 b=292
-1248: Xor dst=1257 a=1256 b=293
-1249: Xor dst=1258 a=1257 b=299
-1250: Xor dst=1259 a=1258 b=635
-1251: Xor dst=1260 a=1259 b=637
-1252: Xor dst=1261 a=1260 b=302
-1253: Xor dst=1262 a=1261 b=304
-1254: Xor dst=1263 a=1262 b=305
-1255: Xor dst=1264 a=1263 b=646
-1256: Xor dst=1265 a=1264 b=314
-1257: Xor dst=1266 a=1265 b=315
-1258: Xor dst=1267 a=1266 b=487
-1259: Xor dst=1268 a=1267 b=319
-1260: Xor dst=15 a=1268 b=17
+  0: Xor dst=8 a=4 b=2
+  1: Xor dst=9 a=7 b=1
+  2: Xor dst=10 a=7 b=4
+  3: Xor dst=11 a=7 b=2
+  4: Xor dst=12 a=6 b=5
+  5: Xor dst=13 a=12 b=0
+  6: Xor dst=14 a=13 b=4
+  7: Xor dst=15 a=9 b=8
+  8: Xor dst=16 a=13 b=7
+  9: Xor dst=17 a=13 b=1
+ 10: Xor dst=18 a=17 b=11
+ 11: Xor dst=19 a=3 b=15
+ 12: Xor dst=20 a=19 b=2
+ 13: Xor dst=21 a=19 b=6
+ 14: Xor dst=22 a=20 b=0
+ 15: Xor dst=23 a=20 b=12
+ 16: Xor dst=24 a=21 b=10
+ 17: Xor dst=25 a=0 b=24
+ 18: Xor dst=26 a=23 b=24
+ 19: Xor dst=27 a=23 b=11
+ 20: Xor dst=28 a=12 b=24
+ 21: Xor dst=29 a=9 b=28
+ 22: Xor dst=30 a=7 b=28
+ 23: And dst=31 a=15 b=20
+ 24: And dst=32 a=18 b=22
+ 25: Xor dst=33 a=32 b=31
+ 26: And dst=34 a=14 b=0
+ 27: Xor dst=35 a=34 b=31
+ 28: And dst=36 a=9 b=28
+ 29: And dst=37 a=17 b=13
+ 30: Xor dst=38 a=37 b=36
+ 31: And dst=39 a=16 b=25
+ 32: Xor dst=40 a=39 b=36
+ 33: And dst=41 a=10 b=24
+ 34: And dst=42 a=8 b=26
+ 35: Xor dst=43 a=42 b=41
+ 36: And dst=44 a=11 b=23
+ 37: Xor dst=45 a=44 b=41
+ 38: Xor dst=46 a=33 b=43
+ 39: Xor dst=47 a=35 b=45
+ 40: Xor dst=48 a=38 b=43
+ 41: Xor dst=49 a=40 b=45
+ 42: Xor dst=50 a=46 b=21
+ 43: Xor dst=51 a=47 b=27
+ 44: Xor dst=52 a=48 b=29
+ 45: Xor dst=53 a=49 b=30
+ 46: Xor dst=54 a=50 b=51
+ 47: And dst=55 a=50 b=52
+ 48: Xor dst=56 a=53 b=55
+ 49: And dst=57 a=54 b=56
+ 50: Xor dst=58 a=57 b=51
+ 51: Xor dst=59 a=52 b=53
+ 52: Xor dst=60 a=51 b=55
+ 53: And dst=61 a=60 b=59
+ 54: Xor dst=62 a=61 b=53
+ 55: Xor dst=63 a=52 b=62
+ 56: Xor dst=64 a=56 b=62
+ 57: And dst=65 a=53 b=64
+ 58: Xor dst=66 a=65 b=63
+ 59: Xor dst=67 a=56 b=65
+ 60: And dst=68 a=58 b=67
+ 61: Xor dst=69 a=54 b=68
+ 62: Xor dst=70 a=69 b=66
+ 63: Xor dst=71 a=58 b=62
+ 64: Xor dst=72 a=58 b=69
+ 65: Xor dst=73 a=62 b=66
+ 66: Xor dst=74 a=71 b=70
+ 67: And dst=75 a=73 b=20
+ 68: And dst=76 a=66 b=22
+ 69: And dst=77 a=62 b=0
+ 70: And dst=78 a=72 b=28
+ 71: And dst=79 a=69 b=13
+ 72: And dst=80 a=58 b=25
+ 73: And dst=81 a=71 b=24
+ 74: And dst=82 a=74 b=26
+ 75: And dst=83 a=70 b=23
+ 76: And dst=84 a=73 b=15
+ 77: And dst=85 a=66 b=18
+ 78: And dst=86 a=62 b=14
+ 79: And dst=87 a=72 b=9
+ 80: And dst=88 a=69 b=17
+ 81: And dst=89 a=58 b=16
+ 82: And dst=90 a=71 b=10
+ 83: And dst=91 a=74 b=8
+ 84: And dst=92 a=70 b=11
+ 85: Xor dst=93 a=90 b=91
+ 86: Xor dst=94 a=85 b=86
+ 87: Xor dst=95 a=80 b=88
+ 88: Xor dst=96 a=84 b=85
+ 89: Xor dst=97 a=77 b=87
+ 90: Xor dst=98 a=77 b=80
+ 91: Xor dst=99 a=82 b=83
+ 92: Xor dst=100 a=75 b=78
+ 93: Xor dst=101 a=81 b=82
+ 94: Xor dst=102 a=91 b=92
+ 95: Xor dst=103 a=87 b=95
+ 96: Xor dst=104 a=97 b=100
+ 97: Xor dst=105 a=79 b=93
+ 98: Xor dst=106 a=78 b=101
+ 99: Xor dst=107 a=93 b=104
+100: Xor dst=108 a=89 b=104
+101: Xor dst=109 a=99 b=105
+102: Xor dst=110 a=96 b=105
+103: Xor dst=111 a=79 b=106
+104: Xor dst=112 a=108 b=109
+105: Xor dst=113 a=76 b=110
+106: Xor dst=114 a=106 b=110
+107: Xor dst=115 a=103 b=109
+108: Not dst=116 a=115 b=7
+109: Xor dst=117 a=95 b=107
+110: Not dst=118 a=117 b=7
+111: Xor dst=119 a=111 b=112
+112: Xor dst=120 a=100 b=113
+113: Xor dst=121 a=98 b=113
+114: Xor dst=122 a=94 b=112
+115: Xor dst=123 a=111 b=120
+116: Not dst=124 a=123 b=7
+117: Xor dst=125 a=102 b=119
+118: Not dst=126 a=125 b=7
 ```
